@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lista de presentes da Dani</title>
-<meta name="claude:search" content="Lista de presentes da Dani, um guia elegante em branco e rosa com o nome dela e os títulos de seção em letra caligráfica, título principal em serifa clássica delicada e textos em fonte suave. Reúne as preferências dela (roupas P, calças 34 ou 36, perfumes doces, frutados ou florais, acessórios dourados), um detector de presente certo e uma lista com fotos de ideias filtradas por orçamento e categoria. Wishlist, lista de desejos, guia de compras.">
+<meta name="claude:search" content="Lista de presentes da Dani, um guia elegante em branco e rosa com o nome dela e os títulos de seção em letra caligráfica, título principal em serifa clássica delicada e textos em fonte suave. Reúne as preferências dela (roupas P, calças 34 ou 36, perfumes doces, frutados ou florais, acessórios dourados, maquiagem e piranhas de cabelo), um detector de presente certo e uma lista com fotos de ideias filtradas por orçamento e categoria. Wishlist, lista de desejos, guia de compras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Libre+Caslon+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -282,12 +282,12 @@ summary{font:500 18px/1.35 var(--serif)}
 <section class="band blush" id="lista"><div class="in">
   <div class="head">
     <div><div class="kick">A lista</div><h2>Ideias para presentear</h2></div>
-    <p class="lead">Tudo aqui já respeita as regras: tamanho P, calças 34 ou 36, perfumes doces e muito dourado.</p>
+    <p class="lead">Tudo aqui já respeita as regras: tamanho P, calças 34 ou 36, perfumes doces, maquiagem, piranhas bonitas e muito dourado.</p>
   </div>
   <div class="tools">
-    <div class="bud"><label for="orc">Até</label><output id="orcv" class="tn">R$ 400</output><input type="range" id="orc" min="40" max="400" step="10" value="400" aria-label="Orçamento máximo"></div>
+    <div class="bud"><label for="orc">Até</label><output id="orcv" class="tn">R$ 400</output><input type="range" id="orc" min="30" max="400" step="10" value="400" aria-label="Orçamento máximo"></div>
     <div class="chips" id="cat">
-      <button type="button" data-c="todos" aria-pressed="true">Tudo</button><button type="button" data-c="Acessório" aria-pressed="false">Acessórios</button><button type="button" data-c="Roupa" aria-pressed="false">Roupas</button><button type="button" data-c="Calça" aria-pressed="false">Calças</button><button type="button" data-c="Perfume" aria-pressed="false">Perfumes</button><button type="button" data-c="Mimo" aria-pressed="false">Mimos</button>
+      <button type="button" data-c="todos" aria-pressed="true">Tudo</button><button type="button" data-c="Acessório" aria-pressed="false">Acessórios</button><button type="button" data-c="Roupa" aria-pressed="false">Roupas</button><button type="button" data-c="Calça" aria-pressed="false">Calças</button><button type="button" data-c="Perfume" aria-pressed="false">Perfumes</button><button type="button" data-c="Maquiagem" aria-pressed="false">Maquiagem</button><button type="button" data-c="Mimo" aria-pressed="false">Mimos</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -373,7 +373,9 @@ function judge(){if(!st.tipo)return;const [k,ask,m]=R[st.tipo];const r=m[st[k]];
 /* lista: fotos em img/ */
 const items=[
  {c:'Acessório',t:'Argolas douradas',p:40,d:'O clássico que combina com tudo, do jeans à festa.',q:'brinco argola dourado feminino',f:'brinco'},
- {c:'Acessório',t:'Presilha dourada',p:40,d:'Pequena, delicada e muito ela.',q:'presilha piranha cabelo dourada',f:'presilha'},
+ {c:'Acessório',t:'Piranha dourada',p:40,d:'Delicada, prende o cabelo com charme. Ela ama.',q:'piranha cabelo dourada feminina',f:'presilha'},
+ {c:'Acessório',t:'Piranhas peroladas',p:35,d:'Tons de pérola e creme, para usar todo dia.',q:'piranha cabelo perolada bonita',f:'piranha-perola'},
+ {c:'Acessório',t:'Piranha flor dourada',p:45,d:'Em formato de flor, linda até no cabelo preso de qualquer jeito.',q:'piranha cabelo flor dourada',f:'piranha-flor'},
  {c:'Acessório',t:'Colar delicado',p:60,d:'Corrente fina, para usar sozinha ou em camadas.',q:'colar dourado delicado feminino',f:'colar'},
  {c:'Acessório',t:'Pulseira dourada',p:70,d:'Fininha, para usar todos os dias.',q:'pulseira dourada feminina delicada',f:'pulseira'},
  {c:'Acessório',t:'Relógio dourado',p:250,d:'Um presente para lembrar de você a cada hora.',q:'relógio feminino dourado',f:'relogio'},
@@ -388,6 +390,12 @@ const items=[
  {c:'Perfume',t:'Perfume floral',p:220,d:'Notas de rosa, jasmim ou peônia.',q:'perfume feminino floral',f:'floral'},
  {c:'Perfume',t:'Perfume adocicado',p:300,d:'Baunilha, caramelo ou frutas vermelhas.',q:'perfume feminino adocicado baunilha',f:'doce'},
  {c:'Perfume',t:'Kit de miniaturas',p:150,d:'Vários cheirinhos doces para experimentar.',q:'kit miniatura perfume feminino floral frutado',f:'kit'},
+ {c:'Maquiagem',t:'Batom rosa',p:35,d:'Rosa vibrante, para dar cor ao sorriso.',q:'batom rosa cremoso',f:'batom'},
+ {c:'Maquiagem',t:'Gloss labial',p:30,d:'Brilho rosado e leve, para o dia a dia.',q:'gloss labial rosado',f:'gloss'},
+ {c:'Maquiagem',t:'Blush pêssego',p:45,d:'Bochecha corada na medida certa.',q:'blush pêssego rosado',f:'blush'},
+ {c:'Maquiagem',t:'Paleta de sombras rosadas',p:80,d:'Tons rosados e dourados, combinando com ela.',q:'paleta de sombras rosada dourada',f:'paleta'},
+ {c:'Maquiagem',t:'Kit de pincéis rosa',p:60,d:'Pincéis macios para todos os momentos.',q:'kit pincéis maquiagem rosa',f:'pinceis'},
+ {c:'Maquiagem',t:'Nécessaire rosa',p:50,d:'Para levar a maquiagem para todo lado.',q:'necessaire maquiagem rosa',f:'necessaire'},
  {c:'Mimo',t:'Hidratante perfumado',p:45,d:'Combina com o perfil de fragrância dela.',q:'hidratante corporal frutado',f:'hidratante'},
  {c:'Mimo',t:'Porta-joias rosa',p:60,d:'Para guardar todos os dourados.',q:'porta joias rosa',f:'portajoias'}
 ];
@@ -403,7 +411,7 @@ renderItems();
 const ex=[
  ['Não sei o tamanho dela','Sabe, sim: P. E calça 34 ou 36. Está logo ali em cima.'],
  ['Perfume é muito pessoal','Doce, frutado ou floral. Você acabou de ganhar um mapa do tesouro.'],
- ['Estou sem dinheiro','Tem ideia a partir de R$ 40. Um brinco dourado custa menos que um delivery.'],
+ ['Estou sem dinheiro','Tem ideia a partir de R$ 30. Um brinco dourado custa menos que um delivery.'],
  ['Vou deixar para depois','Depois é quando o tamanho P esgota. Garanta o seu agora.'],
  ['Não sou bom com presentes','Por isso esta lista existe. Já está tudo escolhido.'],
  ['Ela já tem tudo','Ninguém tem dourado demais. É praticamente uma lei da física.']
