@@ -157,6 +157,15 @@ details p{margin:-6px 0 22px;color:var(--mute)}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
 footer .logo{font-size:30px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* fotos nas seções */
+.snap{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:168px;flex:none}
+.snap img{width:150px;height:150px;border-radius:50%;object-fit:cover;padding:6px;background:#fff;box-shadow:0 0 0 1px #e3c98f,0 0 0 8px var(--bg),0 0 0 9px var(--pinkf),var(--sh);transform:rotate(-3deg)}
+.blush .snap img{box-shadow:0 0 0 1px #e3c98f,0 0 0 8px var(--blush),0 0 0 9px var(--pinkf),var(--sh)}
+.snap figcaption{font:400 15px/1.3 var(--serif);color:var(--rose);text-align:center;transform:rotate(-3deg)}
+.final .snap{margin:0 auto 28px;width:220px}
+.final .snap img{width:190px;height:190px;box-shadow:0 0 0 1px rgb(255 255 255/.7),0 0 0 9px var(--rose),0 0 0 10px rgb(255 255 255/.45)}
+.final .snap figcaption{color:rgb(255 255 255/.92);font-size:16px}
+@media(max-width:700px){.head .snap{display:none}}
 /* tipografia: títulos caligráficos, textos em Jost */
 body{font-size:17px;line-height:1.65}
 h1,h2{font-family:var(--title);font-style:normal;font-weight:400;letter-spacing:-.005em}
@@ -197,14 +206,15 @@ summary{font:500 18px/1.35 var(--serif)}
     </div>
   </div>
   <div class="photo rise" style="--d:2">
-    <div class="ring"><img src="img/dani.jpg" alt="Dani sorrindo, segurando uma vara de pescar com um peixe" width="584" height="584"></div>
-    <figure class="mini"><div class="ring sm"><img src="img/dani-pequena.jpg" alt="Dani pequena, de franjinha e blusa vermelha" width="420" height="420" loading="lazy"></div><figcaption>exigente desde pequena</figcaption></figure>
+    <div class="ring"><img src="img/dani-moletom.jpg" alt="Dani pequena, de moletom rosa, olhando de lado" width="560" height="560"></div>
+    <figure class="mini"><div class="ring sm"><img src="img/dani-bebe.jpg" alt="Dani bebê, sorrindo de casaquinho rosa" width="420" height="420"></div><figcaption>rosa desde o primeiro dia</figcaption></figure>
   </div>
 </div></header>
 
 <section class="band blush" id="medidas"><div class="in">
   <div class="head">
     <div><div class="kick">A cola</div><h2>Regras de ouro</h2></div>
+    <figure class="snap"><img src="img/dani-oculos.jpg" alt="Dani pequena de óculos escuros" width="300" height="300" loading="lazy"><figcaption>diva desde pequena</figcaption></figure>
   </div>
   <div class="spec">
     <article>
@@ -238,6 +248,7 @@ summary{font:500 18px/1.35 var(--serif)}
   <div class="head">
     <div><div class="kick">Detector de presente certo</div><h2>Será que acerta?</h2></div>
     <p class="lead">Descreva o que você pensou em comprar e receba o veredito na hora. Rigor científico duvidoso, precisão impressionante.</p>
+    <figure class="snap"><img src="img/dani-pequena.jpg" alt="Dani pequena fazendo careta" width="420" height="420" loading="lazy"><figcaption>a cara dela quando o presente é prateado</figcaption></figure>
   </div>
   <div class="det">
     <div class="qs">
@@ -288,6 +299,7 @@ summary{font:500 18px/1.35 var(--serif)}
 </div></section>
 
 <section class="band final"><div class="in">
+  <figure class="snap now"><img src="img/dani.jpg" alt="Dani hoje, sorrindo com uma vara de pescar" width="584" height="584" loading="lazy"><figcaption>hoje: esperando o seu presente</figcaption></figure>
   <h2>Cada presente deixa o dia dela mais bonito</h2>
   <p class="lead">Escolha o seu e chame o grupo. Quanto mais gente participar, mais especial fica.</p>
   <div class="cta">
