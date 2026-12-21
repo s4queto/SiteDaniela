@@ -154,7 +154,7 @@ details p{margin:-6px 0 22px;color:var(--mute)}
 .final .btn{background:#fff;color:var(--rose);border-color:#fff}
 .final .ghost{background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}
 @media(hover:hover){.final .btn:hover{background:#fbe6ec;color:var(--rose2)}.final .ghost:hover{background:rgb(255 255 255/.12);color:#fff;border-color:#fff}}
-footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
 footer .logo{font-size:30px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* fotos nas seções */
@@ -165,7 +165,9 @@ footer .logo{font-size:30px}
 .final .snap{margin:0 auto 28px;width:220px}
 .final .snap img{width:190px;height:190px;box-shadow:0 0 0 1px rgb(255 255 255/.7),0 0 0 9px var(--rose),0 0 0 10px rgb(255 255 255/.45)}
 .final .snap figcaption{color:rgb(255 255 255/.92);font-size:16px}
-@media(max-width:700px){.head .snap{display:none}}
+.tall{margin:0;flex:none;width:150px;align-self:end}
+.tall img{width:100%;height:auto;aspect-ratio:372/660;object-fit:cover;border-radius:999px 999px 14px 14px;padding:6px;background:#fff;box-shadow:0 0 0 1px #e3c98f,0 0 0 8px var(--blush),0 0 0 9px var(--pinkf),var(--sh);transform:rotate(2deg)}
+@media(max-width:700px){.head .snap{display:none}.tall{width:120px;margin:4px auto 0}}
 /* tipografia: títulos caligráficos, textos em Jost */
 body{font-size:17px;line-height:1.65}
 h1,h2{font-family:var(--title);font-style:normal;font-weight:400;letter-spacing:-.005em}
@@ -214,7 +216,7 @@ summary{font:500 18px/1.35 var(--serif)}
 <section class="band blush" id="medidas"><div class="in">
   <div class="head">
     <div><div class="kick">A cola</div><h2>Regras de ouro</h2></div>
-    <figure class="snap"><img src="img/dani-oculos.jpg" alt="Dani pequena de óculos escuros" width="300" height="300" loading="lazy"><figcaption>diva desde pequena</figcaption></figure>
+    <figure class="tall"><img src="img/dani-oculos.jpg" alt="Dani pequena de óculos escuros e bolsinha rosa, fazendo pose" width="372" height="660" loading="lazy"></figure>
   </div>
   <div class="spec">
     <article>
@@ -309,7 +311,7 @@ summary{font:500 18px/1.35 var(--serif)}
   <p class="small" id="cpmsg" aria-live="polite" style="color:rgb(255 255 255/.88);margin-top:16px"></p>
 </div></section>
 
-<footer><span class="logo">Dani</span><span>Roupas P · Calças 34 ou 36 · Perfumes doces, frutados e florais · Tudo dourado</span></footer>
+<footer><span class="logo">Dani</span></footer>
 
 <canvas id="confetti"></canvas>
 
