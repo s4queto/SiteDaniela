@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lista de presentes da Dani</title>
-<meta name="claude:search" content="Lista de presentes da Dani, um guia elegante em branco e rosa com letras caligráficas. Reúne as preferências dela (roupas P, calças 34 ou 36, perfumes doces, frutados ou florais, acessórios dourados), um detector de presente certo e uma lista com fotos de ideias filtradas por orçamento e categoria. Wishlist, lista de desejos, guia de compras.">
+<meta name="claude:search" content="Lista de presentes da Dani, um guia elegante em branco e rosa com títulos em Bodoni e detalhes caligráficos. Reúne as preferências dela (roupas P, calças 34 ou 36, perfumes doces, frutados ou florais, acessórios dourados), um detector de presente certo e uma lista com fotos de ideias filtradas por orçamento e categoria. Wishlist, lista de desejos, guia de compras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#ffffff;--blush:#fcf1f4;--blush2:#f6dfe6;--rose:#ad3b63;--rose2:#922e52;--pinkf:#eeb7c7;
 --ink:#2a171f;--mute:#6e5862;--gold:#a07a3e;--line:#efdbe2;--field:#d2a1b0;
 --sh:0 1px 2px rgb(120 40 70/.05),0 14px 36px -18px rgb(150 50 90/.25);
 --script:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;
---serif:"Cormorant Garamond",Garamond,Georgia,serif}
+--serif:"Cormorant Garamond",Garamond,Georgia,serif;
+--display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2{font-family:var(--script);font-weight:400;line-height:1.1;margin:0 0 .25em;text-wrap:balance;color:var(--ink)}
-h1{font-size:clamp(60px,9vw,118px);line-height:1}
-h2{font-size:clamp(50px,6.4vw,78px)}
-h3{font:600 25px/1.15 var(--serif);margin:0 0 .3em;text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0 0 .35em;text-wrap:balance;color:var(--ink);letter-spacing:-.01em}
+h1{font-size:clamp(46px,6.4vw,86px);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font:400 23px/1.2 var(--display);margin:0 0 .3em;text-wrap:balance}
+.sc{font-family:var(--script);font-size:1.32em;line-height:.8;color:var(--rose);letter-spacing:0;padding-right:.08em}
 p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}
 a{color:var(--rose);text-underline-offset:3px}
 img{max-width:100%;display:block}
@@ -60,7 +62,7 @@ nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-wid
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
 .facts div{padding:16px 14px 0 0}
-.facts b{display:block;font:500 34px/1.1 var(--serif);color:var(--rose)}
+.facts b{display:block;font:400 30px/1.15 var(--display);color:var(--rose)}
 .facts span{font-size:16px;color:var(--mute);font-style:italic}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 10px 10px;overflow:hidden;background:var(--blush);box-shadow:var(--sh)}
 .arch img{width:100%;height:100%;object-fit:cover}
@@ -76,7 +78,7 @@ nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-wid
 .spec article{padding:34px 28px 32px;border-left:1px solid var(--line);display:flex;flex-direction:column}
 .spec article:first-child{border-left:0;padding-left:0}
 .spec .lbl{font-size:18px;color:var(--mute);font-style:italic}
-.spec .v{font:500 clamp(56px,6vw,76px)/1.05 var(--serif);color:var(--rose);margin-bottom:18px}
+.spec .v{font:400 clamp(48px,5vw,64px)/1.1 var(--display);color:var(--rose);margin-bottom:18px}
 .spec .v.g{color:var(--gold)}
 .spec .v small{font-size:.36em;color:var(--mute);font-style:italic;margin:0 .2em}
 .spec ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:18px;line-height:1.35}
@@ -97,11 +99,11 @@ nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-wid
 .chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
 @media(hover:hover){.chips button:hover{background:var(--blush);border-color:var(--pinkf);color:var(--ink)}.chips button[aria-pressed=true]:hover{background:var(--rose2);color:#fff}}
 .verdict{background:#fff;border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);position:sticky;top:96px;min-height:320px}
-.score{font:500 96px/1 var(--serif);color:var(--rose)}
+.score{font:400 84px/1 var(--display);color:var(--rose)}
 .score small{font-size:.4em;color:var(--mute)}
 .meter{height:3px;background:var(--blush2);border-radius:3px;overflow:hidden;margin:18px 0 24px}
 .meter i{display:block;height:100%;width:0;background:var(--rose);transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.vt{font:600 32px/1.1 var(--serif);margin:0 0 10px;text-wrap:balance}
+.vt{font:400 28px/1.15 var(--display);margin:0 0 10px;text-wrap:balance}
 #vd{color:var(--mute);margin:0}
 @media(max-width:860px){.det{grid-template-columns:1fr}.verdict{position:static;min-height:0}}
 
@@ -109,7 +111,7 @@ nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-wid
 .tools{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .bud{display:flex;align-items:center;gap:16px;flex:1 1 340px;max-width:520px}
 .bud label{font-size:18px;font-style:italic;color:var(--mute);white-space:nowrap}
-.bud output{font:500 34px/1 var(--serif);color:var(--rose);min-width:4.4ch}
+.bud output{font:400 30px/1 var(--display);color:var(--rose);min-width:4.4ch}
 input[type=range]{flex:1;accent-color:var(--rose);min-height:44px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:48px 28px}
 .item{display:flex;flex-direction:column}
@@ -118,7 +120,7 @@ input[type=range]{flex:1;accent-color:var(--rose);min-height:44px;margin:0}
 .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06);pointer-events:none}
 @media(hover:hover){.item:hover .ph img{transform:scale(1.04)}}
 .ph .tag{position:absolute;left:14px;top:14px;z-index:1;background:rgb(255 255 255/.92);color:var(--ink);font-size:16px;font-style:italic;padding:3px 12px;border-radius:999px}
-.item h3{font-size:28px;font-weight:500;margin:0 0 2px}
+.item h3{font-size:23px;margin:0 0 4px}
 .item .pr{font-size:17px;color:var(--gold);margin-bottom:6px}
 .item p{font-size:18px;color:var(--mute);margin:0 0 12px;line-height:1.45}
 .item a{margin-top:auto;align-self:flex-start;font-size:18px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--pinkf)}
@@ -129,7 +131,7 @@ input[type=range]{flex:1;accent-color:var(--rose);min-height:44px;margin:0}
 /* desculpas */
 .exc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px;font:italic 500 25px/1.2 var(--serif)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px;font:italic 400 23px/1.25 var(--display)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:11px;height:11px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 details[open] summary::after{transform:rotate(225deg)}
@@ -159,7 +161,7 @@ footer .logo{font-size:30px}
 <header class="band hero" id="topo"><div class="in">
   <div>
     <div class="kick rise" style="--d:0">Com carinho, para quem quer acertar</div>
-    <h1 class="rise" style="--d:1">Lista de presentes da Dani</h1>
+    <h1 class="rise" style="--d:1">Lista de presentes da <span class="sc">Dani</span></h1>
     <p class="lead rise" style="--d:2">Tamanhos, perfumes e cores favoritas reunidos num só lugar, para você escolher com calma e presentear sem medo de errar.</p>
     <div class="cta rise" style="--d:3">
       <a class="btn" href="#lista">Ver a lista <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
