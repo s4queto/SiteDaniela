@@ -325,12 +325,33 @@ $$('[data-q]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closes
   g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[g.dataset.q]=b.dataset.v;show();judge()}));
 show();
 const R={
- roupa:['tam','Qual tamanho?',{P:[90,'Acertou em cheio','P é exatamente o tamanho dela. Pode seguir para o caixa.'],PP:[45,'Pode ficar apertado','PP corre o risco de não servir. A regra é P.'],M:[30,'Vai sobrar tecido','M fica largo. Troque por P antes de embrulhar.'],G:[5,'Isso virou um vestido','G está fora de questão. Volte e escolha P.']}],
- calca:['num','Qual numeração?',{'34':[90,'Perfeito','34 está na lista oficial.'],'36':[90,'Perfeito','36 está na lista oficial.'],'32':[30,'Justa demais','32 é arriscado. Fique entre 34 e 36.'],'38':[25,'Quase igual, só que não','38 vai sobrar na cintura. Prefira 34 ou 36.'],'40':[5,'Cabe ela e uma amiga','40 não. A regra é 34 ou 36.']}],
- perfume:['cheiro','Qual família olfativa?',{doce:[90,'Cheiro aprovado','Adocicado é exatamente o perfil dela.'],fruta:[90,'Cheiro aprovado','Frutado está entre os favoritos.'],flor:[90,'Cheiro aprovado','Floral é aposta certeira.'],madeira:[20,'Cheiro de reunião de diretoria','Amadeirado não combina. Busque algo doce, frutado ou floral.'],citrico:[35,'Fresco, mas não é ela','Cítrico seco foge do perfil. Prefira notas doces ou florais.']}],
- acessorio:['metal','Qual cor do metal?',{dourado:[90,'Brilhou','Dourado é a cor oficial. Vai ser usado todos os dias.'],rose:[55,'Quase lá','Rosé é parente do dourado, mas o dourado clássico é garantido.'],prata:[5,'Alerta de prateado','Prateado não. Volte e escolha dourado.'],preto:[15,'Escuro demais','Metal preto foge do estilo dela. Vá de dourado.']}]};
+ roupa:['tam','Qual tamanho?',{
+  P:[90,'Acertou em cheio','P é exatamente o tamanho dela. Pode seguir para o caixa de cabeça erguida.'],
+  PP:[45,['Apertadinho demais','Prende a respiração, Dani'],['Com PP ela vai passar o dia inteiro encolhendo a barriga. A regra é P.','PP só serve se ela parar de respirar. Vamos de P, por favor.']],
+  M:[30,['Vai sobrar tecido','M de "meu Deus, ficou enorme"'],['Com M dá pra guardar um segundo presente dentro da blusa. Troque por P.','Ela vai usar como camisola e agradecer com um sorriso amarelo. P, sempre P.']],
+  G:[5,['Isso não é roupa, é barraca de camping','G de "gente, cabe a família inteira"','Isso virou um vestido de noiva'],['Com esse G dá pra fazer um piquenique em cima. Volte duas casas e pegue P.','Ela vai entrar na blusa e se perder lá dentro. Mandem resgate. O tamanho é P!','Dá pra usar de cortina, de toalha de mesa e ainda sobra pano. P, por favor.']]}],
+ calca:['num','Qual numeração?',{
+  '34':[90,'Perfeito','34 está na lista oficial. Pode embrulhar.'],
+  '36':[90,'Perfeito','36 está na lista oficial. Pode embrulhar.'],
+  '32':[30,['Só fecha com reza','Missão impossível'],['Com 32 ela vai precisar de três amigas e uma oração para fechar o botão. Fique entre 34 e 36.','Essa calça só entra se ela deitar na cama e puxar com alicate. 34 ou 36!']],
+  '38':[25,['"38 é quase igual", disse ninguém','Cinto, suspensório e fé'],['Com 38 ela vai precisar de cinto, suspensório e muita fé. Prefira 34 ou 36.','A calça vai cair no meio da rua e a culpa vai ser sua. 34 ou 36!']],
+  '40':[5,['Cabe ela, uma amiga e o cachorro','Isso é um saco de dormir'],['Calça 40? Dá pra ela, a melhor amiga e o cachorro da vizinha. A regra é 34 ou 36.','Com essa calça ela pode acampar no fim de semana. Volte e escolha 34 ou 36.']]}],
+ perfume:['cheiro','Qual família olfativa?',{
+  doce:[90,'Cheiro aprovado','Adocicado é exatamente o perfil dela. Ela vai usar até acabar.'],
+  fruta:[90,'Cheiro aprovado','Frutado está entre os favoritos. Sucesso garantido.'],
+  flor:[90,'Cheiro aprovado','Floral é aposta certeira. Pode embrulhar.'],
+  madeira:[20,['O tio do pavê chegou','Cheiro de móvel de jacarandá'],['Ela vai passar e todo mundo vai achar que o tio do pavê chegou na festa. Busque algo doce, frutado ou floral.','Ela queria cheirinho de flor, não de guarda-roupa da vó. Vá de doce, frutado ou floral.']],
+  citrico:[35,['Cheiro de desinfetante chique','Fresco, mas não é ela'],['Cítrico seco é cheiro de banheiro de shopping caro. Ela é time doce, frutado ou floral.','Ela vai parecer que acabou de limpar a casa. Prefira notas doces ou florais.']]}],
+ acessorio:['metal','Qual cor do metal?',{
+  dourado:[90,'Brilhou','Dourado é a cor oficial. Vai ser usado todos os dias.'],
+  rose:[55,'Quase lá','Rosé é primo do dourado, mas o dourado é o irmão favorito. Na dúvida, vá de dourado.'],
+  prata:[5,['Alerta vermelho: prateado','Medalha de prata em presentes'],['Ela vai agradecer com um sorriso educado e guardar no fundo da gaveta para sempre. Dourado, por favor!','Prata só se for a medalha de segundo lugar no concurso de presentes. Volte e escolha dourado.']],
+  preto:[15,['Muito gótico para a Dani','Fase emo detectada'],['Metal preto é para quem ouve rock pesado de madrugada. Ela é dourado com brilho.','Isso combina com a fase emo de 2008, não com a Dani. Vá de dourado.']]}]};
+const pick=x=>Array.isArray(x)?x[Math.random()*x.length|0]:x;
 function judge(){if(!st.tipo)return;const [k,ask,m]=R[st.tipo];const r=m[st[k]];let s=0,t=ask,d='Escolha a opção ao lado.';
-  if(r){[s,t,d]=r;if(st.carta==='sim'){s=Math.min(100,s+10);d+=' O cartão escrito à mão garante os pontos que faltavam.'}else if(st.carta==='nao')d+=' Um cartão de duas linhas leva a nota a 100.'}
+  if(r){s=r[0];t=pick(r[1]);d=pick(r[2]);const ok=s>=50;
+    if(st.carta==='sim'){s=Math.min(100,s+10);d+=ok?' E o cartão escrito à mão garante os pontos que faltavam.':' Nem o cartão mais caprichado do mundo salva essa escolha.'}
+    else if(st.carta==='nao')d+=ok?' Um cartão de duas linhas leva a nota a 100.':' E sem cartão? Aí nem o advogado defende você.'}
   $('#mt').style.width=s+'%';$('#sc').innerHTML=r?s+'<small>%</small>':'–';$('#vt').textContent=t;$('#vd').textContent=d;if(s>=100)confetti()}
 
 /* lista: fotos em img/ */
