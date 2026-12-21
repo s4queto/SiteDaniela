@@ -3,53 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presente da Dani</title>
-<meta name="claude:search" content="Guia de presentes elegante em branco e rosa com detalhes dourados que reúne as preferências da Dani: roupas tamanho P, calças 34 ou 36, perfumes doces, frutados ou florais e acessórios dourados. Tem detector de presente certo, vitrine de ideias por orçamento, roleta, quiz e respostas para desculpas. Lista de presentes, wishlist, guia de compras.">
+<title>Lista de presentes da Dani</title>
+<meta name="claude:search" content="Lista de presentes da Dani, um guia elegante em branco e rosa com letras caligráficas. Reúne as preferências dela (roupas P, calças 34 ou 36, perfumes doces, frutados ou florais, acessórios dourados), um detector de presente certo e uma lista com fotos de ideias filtradas por orçamento e categoria. Wishlist, lista de desejos, guia de compras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:light-dark(#ffffff,#1a1114);
---blush:light-dark(#fcf0f3,#22151a);
---blush2:light-dark(#f7dde5,#3a2129);
---rose:light-dark(#b23d66,#f09ab5);
---rose2:light-dark(#9a2f55,#f7b6ca);
---pinkf:light-dark(#f2b8c8,#7c3a52);
---ink:light-dark(#2a171f,#f8ecef);
---mute:light-dark(#6d5560,#c9aab5);
---gold:light-dark(#a07a3e,#d8b47a);
---line:light-dark(#efd9e0,#3b232b);
---field:light-dark(#c9909f,#80505f);
---card:light-dark(#ffffff,#211419);
---sh:0 1px 2px light-dark(rgb(120 40 70/.06),rgb(0 0 0/.3)),0 12px 32px -16px light-dark(rgb(150 50 90/.22),rgb(0 0 0/.55));
---serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
---sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+--bg:#ffffff;--blush:#fcf1f4;--blush2:#f6dfe6;--rose:#ad3b63;--rose2:#922e52;--pinkf:#eeb7c7;
+--ink:#2a171f;--mute:#6e5862;--gold:#a07a3e;--line:#efdbe2;--field:#d2a1b0;
+--sh:0 1px 2px rgb(120 40 70/.05),0 14px 36px -18px rgb(150 50 90/.25);
+--script:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;
+--serif:"Cormorant Garamond",Garamond,Georgia,serif}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;margin:0 0 .4em;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(44px,6.4vw,80px);letter-spacing:-.02em}
-h2{font-size:clamp(36px,4.6vw,54px)}
-h3{font-size:25px;font-weight:600}
-em{font-style:italic;color:var(--rose)}
-p{margin:0 0 1em;max-width:60ch;text-wrap:pretty}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--script);font-weight:400;line-height:1.1;margin:0 0 .25em;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(60px,9vw,118px);line-height:1}
+h2{font-size:clamp(50px,6.4vw,78px)}
+h3{font:600 25px/1.15 var(--serif);margin:0 0 .3em;text-wrap:balance}
+p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}
 a{color:var(--rose);text-underline-offset:3px}
 img{max-width:100%;display:block}
 .band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px)}
 .in{max-width:1200px;margin:0 auto}
 .blush{background:var(--blush)}
-.lead{font-size:18.5px;color:var(--mute)}
-.small{font-size:14px;color:var(--mute)}
-.kick{font:500 15px var(--sans);color:var(--rose);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.lead{font-size:21px;color:var(--mute);font-style:italic}
+.small{font-size:16px;color:var(--mute)}
+.kick{font:italic 500 19px var(--serif);color:var(--rose);margin-bottom:4px;display:flex;align-items:center;gap:12px}
 .kick::before{content:"";width:28px;height:1px;background:var(--gold)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:44px}
-.head p{margin:0;max-width:44ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:44px}
+.head p{margin:0 0 14px;max-width:40ch}
 .tn{font-variant-numeric:tabular-nums lining-nums}
 
-button,.btn{font:500 15.5px/1 var(--sans);min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background-color .18s,color .18s,border-color .18s,transform .12s;-webkit-tap-highlight-color:transparent}
+button,.btn{font:500 18px/1 var(--serif);min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.01em;transition:background-color .18s,color .18s,border-color .18s,transform .12s;-webkit-tap-highlight-color:transparent}
 button:active,.btn:active{transform:scale(.98)}
 .ghost{background:transparent;color:var(--ink);border-color:var(--field)}
 @media(hover:hover){button:hover,.btn:hover{background:var(--rose2);border-color:var(--rose2)}.ghost:hover{background:var(--blush);color:var(--rose);border-color:var(--rose)}}
@@ -57,202 +46,142 @@ button:active,.btn:active{transform:scale(.98)}
 .arr{width:16px;height:16px;flex:none}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-width:none;min-height:68px}
-.logo{flex:none;font:italic 500 27px/1 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo span{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:rgb(255 255 255/.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-width:none;min-height:70px}
+.logo{flex:none;font:400 34px/1 var(--script);color:var(--ink);text-decoration:none;white-space:nowrap;padding-top:4px}
 .links{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;margin-left:auto;scrollbar-width:none}
-.links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:12px 14px;border-radius:999px;transition:color .18s}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-size:18px;padding:12px 14px;transition:color .18s}
 @media(hover:hover){.links a:hover{color:var(--rose)}}
 
 /* hero */
-.hero{padding-top:clamp(40px,6vw,80px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero .lead{font-size:19.5px;margin-top:8px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.hero{padding-top:clamp(40px,6vw,84px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero .lead{font-size:23px;margin-top:10px;max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
 .facts div{padding:16px 14px 0 0}
-.facts b{display:block;font:500 34px/1 var(--serif);color:var(--rose)}
-.facts span{font-size:13.5px;color:var(--mute)}
-.art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 8px 8px;background:var(--blush);overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr}.art{max-width:420px;width:100%;margin:0 auto}}
+.facts b{display:block;font:500 34px/1.1 var(--serif);color:var(--rose)}
+.facts span{font-size:16px;color:var(--mute);font-style:italic}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 10px 10px;overflow:hidden;background:var(--blush);box-shadow:var(--sh)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch::after{content:"";position:absolute;inset:10px;border:1px solid rgb(255 255 255/.7);border-radius:999px 999px 4px 4px;pointer-events:none}
+.sign{position:absolute;right:-8px;bottom:-22px;font:400 56px/1 var(--script);color:var(--rose);transform:rotate(-6deg)}
+.photo{position:relative;max-width:460px;width:100%;justify-self:center}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.photo{max-width:380px}}
 @media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:no-preference){.rise{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*100ms)}@keyframes rise{to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:no-preference){.rise{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*100ms)}@keyframes rise{to{opacity:1;transform:none}}}
 
 /* medidas */
 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .spec article{padding:34px 28px 32px;border-left:1px solid var(--line);display:flex;flex-direction:column}
 .spec article:first-child{border-left:0;padding-left:0}
-.spec .lbl{font-size:14px;color:var(--mute);margin-bottom:6px}
-.spec .v{font:500 clamp(54px,6vw,76px)/1 var(--serif);color:var(--rose);margin-bottom:18px;letter-spacing:-.02em}
+.spec .lbl{font-size:18px;color:var(--mute);font-style:italic}
+.spec .v{font:500 clamp(56px,6vw,76px)/1.05 var(--serif);color:var(--rose);margin-bottom:18px}
 .spec .v.g{color:var(--gold)}
-.spec .v small{font-size:.38em;color:var(--mute);font-style:italic;margin:0 .15em}
-.spec ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:15px}
+.spec .v small{font-size:.36em;color:var(--mute);font-style:italic;margin:0 .2em}
+.spec ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:18px;line-height:1.35}
 .spec li{display:flex;gap:10px;align-items:baseline}
-.spec li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.spec li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateY(-3px)}
 .spec li.x{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pinkf)}
 .spec li.x::before{background:var(--pinkf)}
-.spec p{margin:auto 0 0;font-size:14.5px;color:var(--mute);font-style:italic;font-family:var(--serif);font-size:18px;line-height:1.35}
+.spec p{margin:auto 0 0;color:var(--mute);font-style:italic;font-size:18px;line-height:1.35}
 @media(max-width:980px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.spec article:nth-child(3){border-left:0;padding-left:0}.spec article:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:560px){.spec{grid-template-columns:1fr}.spec article{border-left:0;padding-left:0}.spec article+article{border-top:1px solid var(--line)}}
 
 /* detector */
 .det{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-.qs{background:var(--card);border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);display:grid;gap:26px}
-.qs label,.qlab{font-size:14px;font-weight:500;color:var(--mute);display:block;margin-bottom:10px}
+.qs{background:#fff;border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);display:grid;gap:26px}
+.qlab{font-size:18px;font-style:italic;color:var(--mute);display:block;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 18px;font-size:15px}
+.chips button{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 18px;font-size:18px}
 .chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
 @media(hover:hover){.chips button:hover{background:var(--blush);border-color:var(--pinkf);color:var(--ink)}.chips button[aria-pressed=true]:hover{background:var(--rose2);color:#fff}}
-.verdict{background:var(--card);border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);position:sticky;top:96px;min-height:320px;display:flex;flex-direction:column}
-.score{font:500 96px/1 var(--serif);color:var(--rose);letter-spacing:-.03em}
+.verdict{background:#fff;border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);position:sticky;top:96px;min-height:320px}
+.score{font:500 96px/1 var(--serif);color:var(--rose)}
 .score small{font-size:.4em;color:var(--mute)}
-.meter{height:4px;background:var(--blush2);border-radius:4px;overflow:hidden;margin:18px 0 24px}
+.meter{height:3px;background:var(--blush2);border-radius:3px;overflow:hidden;margin:18px 0 24px}
 .meter i{display:block;height:100%;width:0;background:var(--rose);transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.vt{font:600 30px/1.1 var(--serif);margin:0 0 10px;text-wrap:balance}
+.vt{font:600 32px/1.1 var(--serif);margin:0 0 10px;text-wrap:balance}
 #vd{color:var(--mute);margin:0}
 @media(max-width:860px){.det{grid-template-columns:1fr}.verdict{position:static;min-height:0}}
 
-/* vitrine */
-.tools{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+/* lista */
+.tools{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .bud{display:flex;align-items:center;gap:16px;flex:1 1 340px;max-width:520px}
-.bud label{font-size:14px;color:var(--mute);white-space:nowrap}
-.bud output{font:500 32px/1 var(--serif);color:var(--rose);min-width:4.4ch}
+.bud label{font-size:18px;font-style:italic;color:var(--mute);white-space:nowrap}
+.bud output{font:500 34px/1 var(--serif);color:var(--rose);min-width:4.4ch}
 input[type=range]{flex:1;accent-color:var(--rose);min-height:44px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:40px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:48px 28px}
 .item{display:flex;flex-direction:column}
-.ph{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--blush);margin-bottom:18px}
-.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ph img{outline:1px solid rgb(0 0 0/.08);outline-offset:-1px}
-@media(hover:hover){.item:hover .ph svg,.item:hover .ph img{transform:scale(1.035)}}
-.ph .tag{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px}
-.item h3{font-size:26px;margin:0 0 4px}
-.item .pr{font-size:14.5px;color:var(--gold);font-weight:500;margin-bottom:8px}
-.item p{font-size:15px;color:var(--mute);margin:0 0 14px}
-.item a{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--pinkf)}
+.ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--blush2);margin-bottom:18px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06);pointer-events:none}
+@media(hover:hover){.item:hover .ph img{transform:scale(1.04)}}
+.ph .tag{position:absolute;left:14px;top:14px;z-index:1;background:rgb(255 255 255/.92);color:var(--ink);font-size:16px;font-style:italic;padding:3px 12px;border-radius:999px}
+.item h3{font-size:28px;font-weight:500;margin:0 0 2px}
+.item .pr{font-size:17px;color:var(--gold);margin-bottom:6px}
+.item p{font-size:18px;color:var(--mute);margin:0 0 12px;line-height:1.45}
+.item a{margin-top:auto;align-self:flex-start;font-size:18px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--pinkf)}
 .item a .arr{transition:transform .18s}
 @media(hover:hover){.item a:hover .arr{transform:translateX(4px)}}
-.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mute);font:italic 500 24px var(--serif)}
-
-/* roleta */
-.rol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.wheelbox{position:relative;max-width:440px;width:100%;margin:0 auto}
-.wheelbox svg{width:100%;height:auto;aspect-ratio:1;display:block}
-#wheel{transform-box:view-box;transform-origin:110px 110px;transition:transform 4.2s cubic-bezier(.15,.7,.15,1)}
-.res{font:italic 500 34px/1.15 var(--serif);color:var(--rose);min-height:2.4em;text-wrap:balance;margin:8px 0 22px}
-@media(max-width:860px){.rol{grid-template-columns:1fr}}
-
-/* quiz */
-.quiz{max-width:720px;margin:0 auto;background:var(--card);border-radius:12px;padding:clamp(24px,4vw,44px);box-shadow:var(--sh)}
-.qn{font-size:14px;color:var(--gold)}
-.quiz h3{font-size:clamp(28px,3.4vw,34px);font-weight:500;margin-top:6px}
-.opts{display:grid;gap:10px;margin:22px 0 16px}
-.opts button{background:transparent;color:var(--ink);border:1px solid var(--line);justify-content:flex-start;text-align:left;border-radius:8px;line-height:1.35;padding:14px 18px;font-size:16px}
-@media(hover:hover){.opts button:hover{background:var(--blush);border-color:var(--pinkf);color:var(--ink)}}
-.opts button.ok{background:light-dark(#eef7f1,#16281d);border-color:light-dark(#4c9a6c,#6fc08e);color:light-dark(#215a39,#a8e2bd)}
-.opts button.bad{background:var(--blush);border-color:var(--rose)}
-.fb{min-height:1.6em;color:var(--mute)}
-.prog{display:flex;gap:6px;margin-bottom:22px}
-.prog i{flex:1;height:3px;border-radius:3px;background:var(--blush2)}
-.prog i.on{background:var(--rose)}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mute);font:italic 26px var(--serif)}
 
 /* desculpas */
 .exc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px;font:500 25px/1.2 var(--serif)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px;font:italic 500 25px/1.2 var(--serif)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+summary::after{content:"";flex:none;width:11px;height:11px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 details[open] summary::after{transform:rotate(225deg)}
 details p{margin:-6px 0 22px;color:var(--mute)}
 @media(max-width:760px){.exc{grid-template-columns:1fr}}
 
 /* final */
 .final{background:var(--rose);color:#fff;text-align:center}
-.final h2{color:#fff;max-width:18ch;margin-inline:auto}
-.final p{margin-inline:auto;color:rgb(255 255 255/.86)}
+.final h2{color:#fff;max-width:16ch;margin-inline:auto}
+.final p{margin-inline:auto;color:rgb(255 255 255/.88)}
 .final .cta{justify-content:center}
 .final .btn{background:#fff;color:var(--rose);border-color:#fff}
 .final .ghost{background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}
 @media(hover:hover){.final .btn:hover{background:#fbe6ec;color:var(--rose2)}.final .ghost:hover{background:rgb(255 255 255/.12);color:#fff;border-color:#fff}}
-footer{padding:32px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-footer .logo{font-size:22px}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
+footer .logo{font-size:30px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9e"/><stop offset=".55" stop-color="#c9a04f"/><stop offset="1" stop-color="#a47a2f"/></linearGradient>
-  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#f6c9d6" stop-opacity=".9"/></linearGradient>
-  <linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7c3d2"/><stop offset="1" stop-color="#e48aa6"/></linearGradient>
-  <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d3de"/><stop offset="1" stop-color="#f1b3c6"/></linearGradient>
-</defs></svg>
-
 <nav><div class="in">
-  <a class="logo" href="#topo">Presente da <span>Dani</span></a>
-  <div class="links">
-    <a href="#medidas">Medidas</a><a href="#detector">Detector</a><a href="#vitrine">Vitrine</a><a href="#roleta">Roleta</a><a href="#quiz">Quiz</a>
-  </div>
+  <a class="logo" href="#topo">Dani</a>
+  <div class="links"><a href="#medidas">Medidas</a><a href="#detector">Detector</a><a href="#lista">Lista</a></div>
 </div></nav>
 
 <header class="band hero" id="topo"><div class="in">
   <div>
-    <div class="kick rise" style="--d:0">Guia oficial de presentes</div>
-    <h1 class="rise" style="--d:1">Acertar o presente da Dani nunca foi tão <em>fácil</em></h1>
-    <p class="lead rise" style="--d:2">Tamanhos, cheiros e cores favoritas reunidos num só lugar. Escolha com calma, compre com confiança e evite a temida fila de troca.</p>
+    <div class="kick rise" style="--d:0">Com carinho, para quem quer acertar</div>
+    <h1 class="rise" style="--d:1">Lista de presentes da Dani</h1>
+    <p class="lead rise" style="--d:2">Tamanhos, perfumes e cores favoritas reunidos num só lugar, para você escolher com calma e presentear sem medo de errar.</p>
     <div class="cta rise" style="--d:3">
-      <a class="btn" href="#vitrine">Ver a vitrine <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-      <a class="btn ghost" href="#detector">Testar uma ideia</a>
+      <a class="btn" href="#lista">Ver a lista <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      <a class="btn ghost" href="#medidas">Ver as medidas</a>
     </div>
     <div class="facts tn rise" style="--d:4">
-      <div><b>P</b><span>Roupas</span></div>
-      <div><b>34·36</b><span>Calças</span></div>
-      <div><b>Floral</b><span>Perfumes</span></div>
-      <div><b>Ouro</b><span>Acessórios</span></div>
+      <div><b>P</b><span>roupas</span></div>
+      <div><b>34 · 36</b><span>calças</span></div>
+      <div><b>Floral</b><span>perfumes</span></div>
+      <div><b>Dourado</b><span>acessórios</span></div>
     </div>
   </div>
-  <div class="art rise" style="--d:2">
-    <svg viewBox="0 0 400 500" role="img" aria-label="Natureza-morta com caixa de presente rosa e laço dourado, frasco de perfume e brincos de argola dourados">
-      <rect width="400" height="500" fill="var(--blush)"/>
-      <circle cx="300" cy="120" r="90" fill="var(--blush2)" opacity=".7"/>
-      <rect x="0" y="380" width="400" height="120" fill="var(--blush2)" opacity=".55"/>
-      <ellipse cx="160" cy="404" rx="120" ry="12" fill="#b23d66" opacity=".1"/>
-      <ellipse cx="300" cy="400" rx="62" ry="9" fill="#b23d66" opacity=".1"/>
-      <!-- caixa -->
-      <rect x="60" y="262" width="200" height="140" rx="3" fill="url(#pk)"/>
-      <rect x="60" y="262" width="200" height="140" rx="3" fill="#fff" opacity=".08"/>
-      <rect x="52" y="236" width="216" height="38" rx="3" fill="#f6b5c7"/>
-      <rect x="52" y="236" width="216" height="5" rx="2" fill="#fff" opacity=".5"/>
-      <rect x="60" y="274" width="200" height="8" fill="#b23d66" opacity=".1"/>
-      <rect x="148" y="236" width="24" height="166" fill="url(#au)"/>
-      <path d="M160 236c-26-48-82-40-62-8 10 14 40 12 62 8z" fill="url(#au)"/>
-      <path d="M160 236c26-48 82-40 62-8-10 14-40 12-62 8z" fill="url(#au)"/>
-      <path d="M160 236c-18-28-48-28-46-14" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-      <ellipse cx="160" cy="234" rx="11" ry="9" fill="#c9a04f"/>
-      <!-- perfume -->
-      <rect x="284" y="214" width="34" height="26" rx="3" fill="url(#au)"/>
-      <rect x="292" y="240" width="18" height="12" fill="#b8913f"/>
-      <rect x="252" y="250" width="98" height="150" rx="16" fill="url(#gl)" stroke="#eab0c2" stroke-width="1.5"/>
-      <rect x="252" y="318" width="98" height="82" rx="0" fill="#f3a9bf" opacity=".55"/>
-      <path d="M252 318h98v66a16 16 0 0 1-16 16h-66a16 16 0 0 1-16-16z" fill="#f3a9bf" opacity=".3"/>
-      <rect x="266" y="262" width="7" height="120" rx="3.5" fill="#fff" opacity=".85"/>
-      <rect x="276" y="290" width="50" height="22" rx="2" fill="#fff" opacity=".9"/>
-      <text x="301" y="305" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="#b23d66">fleur</text>
-      <!-- argolas -->
-      <circle cx="96" cy="428" r="18" fill="none" stroke="url(#au)" stroke-width="5"/>
-      <circle cx="140" cy="436" r="14" fill="none" stroke="url(#au)" stroke-width="5"/>
-      <!-- pétalas -->
-      <path d="M330 440c10-12 30-8 30 4-8 10-24 10-30-4z" fill="#f2a3bb"/>
-      <path d="M44 210c8-10 24-6 24 4-6 8-20 8-24-4z" fill="#f2a3bb" opacity=".8"/>
-    </svg>
+  <div class="photo rise" style="--d:2">
+    <div class="arch"><img id="capa" src="img/dani.jpg" alt="Dani" onerror="this.onerror=null;this.src='img/floral.jpg';this.alt='Frasco de perfume entre flores'"></div>
+    <div class="sign" aria-hidden="true">Dani</div>
   </div>
 </div></header>
 
 <section class="band blush" id="medidas"><div class="in">
   <div class="head">
-    <div><div class="kick">A cola</div><h2>Quatro regras de ouro</h2></div>
-    <p class="lead">Literalmente de ouro, no caso dos acessórios. Pode tirar print.</p>
+    <div><div class="kick">A cola</div><h2>Regras de ouro</h2></div>
+    <p class="lead">Literalmente de ouro, no caso dos acessórios.</p>
   </div>
   <div class="spec">
     <article>
@@ -303,7 +232,7 @@ footer .logo{font-size:22px}
         <button type="button" data-v="sim">Sim, caprichado</button><button type="button" data-v="nao">Não, sou prático</button></div></div>
     </div>
     <div class="verdict" aria-live="polite">
-      <div class="small">Chance de acerto</div>
+      <div class="small" style="font-style:italic">Chance de acerto</div>
       <div class="score tn" id="sc">–</div>
       <div class="meter"><i id="mt"></i></div>
       <div class="vt" id="vt">Aguardando sua ideia</div>
@@ -312,43 +241,19 @@ footer .logo{font-size:22px}
   </div>
 </div></section>
 
-<section class="band blush" id="vitrine"><div class="in">
+<section class="band blush" id="lista"><div class="in">
   <div class="head">
-    <div><div class="kick">Vitrine</div><h2>Ideias para todo orçamento</h2></div>
+    <div><div class="kick">A lista</div><h2>Ideias para presentear</h2></div>
     <p class="lead">Tudo aqui já respeita as regras: tamanho P, calças 34 ou 36, perfumes doces e muito dourado.</p>
   </div>
   <div class="tools">
-    <div class="bud"><label for="orc">Até</label><output id="orcv" class="tn">R$ 200</output><input type="range" id="orc" min="40" max="400" step="10" value="200" aria-label="Orçamento máximo"></div>
+    <div class="bud"><label for="orc">Até</label><output id="orcv" class="tn">R$ 400</output><input type="range" id="orc" min="40" max="400" step="10" value="400" aria-label="Orçamento máximo"></div>
     <div class="chips" id="cat">
       <button type="button" data-c="todos" aria-pressed="true">Tudo</button><button type="button" data-c="Acessório" aria-pressed="false">Acessórios</button><button type="button" data-c="Roupa" aria-pressed="false">Roupas</button><button type="button" data-c="Calça" aria-pressed="false">Calças</button><button type="button" data-c="Perfume" aria-pressed="false">Perfumes</button><button type="button" data-c="Mimo" aria-pressed="false">Mimos</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="small" style="margin-top:40px">Valores aproximados, só para orientar. Os links abrem uma busca já com tamanho e estilo certos.</p>
-</div></section>
-
-<section class="band" id="roleta"><div class="in rol">
-  <div>
-    <div class="kick">Roleta da indecisão</div>
-    <h2>Ainda em dúvida? Deixe a sorte escolher</h2>
-    <p class="lead">Só tem opção aprovada aqui dentro, então qualquer resultado é um acerto.</p>
-    <p class="res" id="res" aria-live="polite">Gire para descobrir.</p>
-    <button type="button" id="spin">Girar a roleta</button>
-  </div>
-  <div class="wheelbox">
-    <svg viewBox="0 0 220 230" aria-hidden="true">
-      <g id="wheel"></g>
-      <circle cx="110" cy="120" r="13" fill="var(--bg)" stroke="url(#au)" stroke-width="3"/>
-      <path d="M100 2h20l-10 22z" fill="url(#au)"/>
-    </svg>
-  </div>
-</div></section>
-
-<section class="band blush" id="quiz"><div class="in">
-  <div class="head" style="justify-content:center;text-align:center">
-    <div><div class="kick" style="justify-content:center">Quiz</div><h2>Você conhece a Dani?</h2><p class="lead" style="margin:0 auto">Cinco perguntas rápidas. Quem gabaritar pode se gabar no grupo.</p></div>
-  </div>
-  <div class="quiz" id="qz"></div>
+  <p class="small" style="margin-top:44px">Valores aproximados, só para orientar. As fotos são ilustrativas (Unsplash) e os links abrem uma busca já com tamanho e estilo certos.</p>
 </div></section>
 
 <section class="band" id="desculpas"><div class="in">
@@ -363,13 +268,13 @@ footer .logo{font-size:22px}
   <h2>Cada presente deixa o dia dela mais bonito</h2>
   <p class="lead">Escolha o seu e chame o grupo. Quanto mais gente participar, mais especial fica.</p>
   <div class="cta">
-    <a class="btn" href="#vitrine">Escolher meu presente</a>
+    <a class="btn" href="#lista">Escolher meu presente</a>
     <button type="button" class="ghost" id="copy">Copiar convite para o grupo</button>
   </div>
-  <p class="small" id="cpmsg" aria-live="polite" style="color:rgb(255 255 255/.86);margin-top:16px"></p>
+  <p class="small" id="cpmsg" aria-live="polite" style="color:rgb(255 255 255/.88);margin-top:16px"></p>
 </div></section>
 
-<footer><span class="logo">Presente da <span>Dani</span></span><span>Roupas P · Calças 34 ou 36 · Perfumes doces, frutados e florais · Tudo dourado</span></footer>
+<footer><span class="logo">Dani</span><span>Roupas P · Calças 34 ou 36 · Perfumes doces, frutados e florais · Tudo dourado</span></footer>
 
 <canvas id="confetti"></canvas>
 
@@ -378,7 +283,7 @@ footer .logo{font-size:22px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shop=s=>'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(s);
-const arr='<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+const arr='<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
 
 /* confete discreto */
 const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[];
@@ -405,113 +310,48 @@ function judge(){if(!st.tipo)return;const [k,ask,m]=R[st.tipo];const r=m[st[k]];
   if(r){[s,t,d]=r;if(st.carta==='sim'){s=Math.min(100,s+10);d+=' O cartão escrito à mão garante os pontos que faltavam.'}else if(st.carta==='nao')d+=' Um cartão de duas linhas leva a nota a 100.'}
   $('#mt').style.width=s+'%';$('#sc').innerHTML=r?s+'<small>%</small>':'–';$('#vt').textContent=t;$('#vd').textContent=d;if(s>=100)confetti()}
 
-/* desenhos de produto */
-const A='url(#au)';
-const D={
- hoops:`<circle cx="82" cy="128" r="34" fill="none" stroke="${A}" stroke-width="9"/><circle cx="128" cy="140" r="26" fill="none" stroke="${A}" stroke-width="8"/><path d="M60 106a34 34 0 0 1 20-12" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>`,
- necklace:`<path d="M40 50q60 140 120 0" fill="none" stroke="${A}" stroke-width="3" stroke-dasharray="2 3"/><path d="M100 120l-10 4 10 22 10-22z" fill="${A}"/><circle cx="100" cy="118" r="4" fill="#c9a04f"/>`,
- bracelet:`<ellipse cx="100" cy="128" rx="58" ry="40" fill="none" stroke="${A}" stroke-width="9"/><ellipse cx="100" cy="128" rx="58" ry="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 10"/><circle cx="148" cy="152" r="8" fill="${A}"/>`,
- watch:`<rect x="82" y="40" width="36" height="170" rx="8" fill="#f1b3c6"/><circle cx="100" cy="125" r="34" fill="${A}"/><circle cx="100" cy="125" r="26" fill="#fff"/><path d="M100 125v-16M100 125l10 6" stroke="#a47a2f" stroke-width="2.5" stroke-linecap="round"/>`,
- bag:`<path d="M62 80q38-60 76 0" fill="none" stroke="${A}" stroke-width="4" stroke-dasharray="3 2"/><path d="M46 92h108l10 104H36z" fill="url(#pk)"/><path d="M46 92h108l2 22H44z" fill="#fff" opacity=".2"/><rect x="90" y="108" width="20" height="12" rx="3" fill="${A}"/>`,
- clip:`<rect x="40" y="90" width="120" height="18" rx="9" fill="${A}"/><rect x="52" y="130" width="96" height="16" rx="8" fill="${A}"/><circle cx="56" cy="99" r="5" fill="#f3dc9e"/>`,
- blouse:`<path d="M72 48l-40 26 14 34 18-8v100h72V100l18 8 14-34-40-26c-6 12-16 18-28 18s-22-6-28-18z" fill="url(#fl)"/><path d="M100 66v130" stroke="#e48aa6" stroke-width="1.5" stroke-dasharray="2 6"/><circle cx="100" cy="88" r="3" fill="${A}"/><circle cx="100" cy="112" r="3" fill="${A}"/>`,
- dress:`<path d="M80 40h40l-4 40 44 126H40L84 80z" fill="url(#fl)"/><path d="M80 40q20 18 40 0" fill="none" stroke="#e48aa6" stroke-width="2"/><path d="M84 80h32" stroke="${A}" stroke-width="5"/>`,
- pajama:`<path d="M70 44l-34 22 12 30 16-6v52h72V90l16 6 12-30-34-22-30 24z" fill="#fde3ea"/><path d="M70 44l30 24 30-24" fill="none" stroke="#e48aa6" stroke-width="3"/><path d="M64 152h72l6 64h-30l-12-40-12 40H58z" fill="url(#fl)"/>`,
- cardigan:`<path d="M70 44l-38 24 10 110h30V96l28 50 28-50v82h30l10-110-38-24-30 50z" fill="#f6c6d4"/><circle cx="92" cy="140" r="3" fill="${A}"/><circle cx="108" cy="140" r="3" fill="${A}"/><path d="M42 178h28M130 178h28" stroke="#e48aa6" stroke-width="3"/>`,
- jeans:`<path d="M64 40h72l10 176h-32l-14-120-14 120H54z" fill="#b9c9de"/><path d="M64 54h72" stroke="#8ea3c2" stroke-width="3"/><circle cx="100" cy="47" r="3" fill="${A}"/><path d="M100 54v34" stroke="#8ea3c2" stroke-width="1.5"/>`,
- trousers:`<path d="M66 40h68l16 176h-36l-14-116-14 116H50z" fill="#f3d6c9"/><path d="M66 54h68" stroke="#d9b3a2" stroke-width="3"/><path d="M84 60l-6 150M116 60l6 150" stroke="#d9b3a2" stroke-width="1.2"/>`,
- perfume:c=>`<rect x="84" y="46" width="32" height="24" rx="3" fill="${A}"/><rect x="92" y="70" width="16" height="10" fill="#b8913f"/><rect x="58" y="80" width="84" height="122" rx="14" fill="url(#gl)" stroke="#eab0c2" stroke-width="1.5"/><path d="M58 136h84v52a14 14 0 0 1-14 14H72a14 14 0 0 1-14-14z" fill="${c}" opacity=".6"/><rect x="68" y="90" width="6" height="96" rx="3" fill="#fff" opacity=".9"/>`,
- splash:`<rect x="88" y="36" width="24" height="16" rx="3" fill="${A}"/><path d="M96 52h8v10h-8z" fill="#b8913f"/><rect x="72" y="62" width="56" height="150" rx="10" fill="url(#gl)" stroke="#eab0c2" stroke-width="1.5"/><path d="M72 120h56v82a10 10 0 0 1-10 10H82a10 10 0 0 1-10-10z" fill="#f59ab4" opacity=".55"/><circle cx="130" cy="40" r="3" fill="#f2a3bb"/><circle cx="142" cy="32" r="2" fill="#f2a3bb"/>`,
- minis:`${[[50,'#f59ab4'],[86,'#f3dc9e'],[122,'#e9b8f0']].map(([x,c])=>`<rect x="${x+8}" y="96" width="14" height="10" rx="2" fill="${A}"/><rect x="${x}" y="106" width="30" height="60" rx="6" fill="url(#gl)" stroke="#eab0c2"/><rect x="${x}" y="136" width="30" height="30" rx="6" fill="${c}" opacity=".6"/>`).join('')}`,
- lotion:`<path d="M74 40h52l-6 150a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8z" fill="#fde3ea" stroke="#eab0c2" stroke-width="1.5"/><rect x="84" y="198" width="32" height="16" rx="3" fill="${A}"/><rect x="84" y="90" width="32" height="40" rx="2" fill="#fff"/><path d="M92 104h16M92 114h10" stroke="#e48aa6" stroke-width="2"/>`,
- box:`<rect x="44" y="110" width="112" height="80" rx="6" fill="url(#pk)"/><path d="M44 110l8-34h96l8 34z" fill="#f6b5c7"/><rect x="92" y="138" width="16" height="10" rx="2" fill="${A}"/><path d="M60 92h80" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`
-};
-const art=(k,c)=>`<svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="var(--blush2)" opacity=".5"/><ellipse cx="100" cy="222" rx="70" ry="8" fill="#b23d66" opacity=".08"/><g transform="translate(0 6)">${typeof D[k]==='function'?D[k](c):D[k]}</g></svg>`;
-
-/* vitrine: para usar uma foto, coloque o arquivo em img/ e preencha foto:'img/arquivo.jpg' */
+/* lista: fotos em img/ */
 const items=[
- {c:'Acessório',t:'Argolas douradas',p:40,d:'O clássico que combina com tudo, do jeans à festa.',q:'brinco argola dourado feminino',a:'hoops'},
- {c:'Acessório',t:'Colar delicado',p:60,d:'Corrente fina com um pingente pequeno.',q:'colar dourado delicado feminino pingente',a:'necklace'},
- {c:'Acessório',t:'Pulseira dourada',p:70,d:'Uma sozinha ou várias, empilhadas.',q:'pulseira dourada feminina',a:'bracelet'},
- {c:'Acessório',t:'Presilhas douradas',p:40,d:'Pequeno, barato e muito ela.',q:'presilha cabelo dourada kit',a:'clip'},
- {c:'Acessório',t:'Relógio dourado',p:250,d:'Um presente para usar todos os dias.',q:'relógio feminino dourado',a:'watch'},
- {c:'Acessório',t:'Bolsa com corrente dourada',p:220,d:'Alça de corrente ou fecho dourado.',q:'bolsa feminina alça corrente dourada',a:'bag'},
- {c:'Roupa',t:'Blusa tamanho P',p:80,d:'Tons claros, rosa ou branco nunca erram.',q:'blusa feminina tamanho P rosa',a:'blouse'},
- {c:'Roupa',t:'Vestido tamanho P',p:160,d:'Florido ou liso, sempre P.',q:'vestido feminino tamanho P',a:'dress'},
- {c:'Roupa',t:'Pijama tamanho P',p:120,d:'Conforto com um toque de charme.',q:'pijama feminino tamanho P conjunto',a:'pajama'},
- {c:'Roupa',t:'Cardigã tamanho P',p:140,d:'Para as noites mais frescas.',q:'cardigan feminino tamanho P',a:'cardigan'},
- {c:'Calça',t:'Jeans 34 ou 36',p:170,d:'Wide leg ou reta, na numeração certa.',q:'calça jeans feminina 36 wide leg',a:'jeans'},
- {c:'Calça',t:'Alfaiataria 34 ou 36',p:190,d:'Elegante para o trabalho e para sair.',q:'calça alfaiataria feminina 34',a:'trousers'},
- {c:'Perfume',t:'Body splash frutado',p:50,d:'Leve, para o dia a dia.',q:'body splash frutado feminino',a:'splash'},
- {c:'Perfume',t:'Perfume floral',p:220,d:'Notas de rosa, jasmim ou peônia.',q:'perfume feminino floral',a:'perfume',col:'#f59ab4'},
- {c:'Perfume',t:'Perfume adocicado',p:300,d:'Baunilha, caramelo ou frutas vermelhas.',q:'perfume feminino adocicado baunilha',a:'perfume',col:'#f3c98a'},
- {c:'Perfume',t:'Kit de miniaturas',p:150,d:'Vários cheirinhos doces para experimentar.',q:'kit miniatura perfume feminino floral frutado',a:'minis'},
- {c:'Mimo',t:'Hidratante frutado',p:45,d:'Combina com o perfil de fragrância dela.',q:'hidratante corporal frutado',a:'lotion'},
- {c:'Mimo',t:'Porta-joias rosa',p:60,d:'Para guardar todos os dourados.',q:'porta joias rosa',a:'box'}
+ {c:'Acessório',t:'Argolas douradas',p:40,d:'O clássico que combina com tudo, do jeans à festa.',q:'brinco argola dourado feminino',f:'brinco'},
+ {c:'Acessório',t:'Presilha dourada',p:40,d:'Pequena, delicada e muito ela.',q:'presilha piranha cabelo dourada',f:'presilha'},
+ {c:'Acessório',t:'Colar delicado',p:60,d:'Corrente fina, para usar sozinha ou em camadas.',q:'colar dourado delicado feminino',f:'colar'},
+ {c:'Acessório',t:'Pulseira dourada',p:70,d:'Fininha, para usar todos os dias.',q:'pulseira dourada feminina delicada',f:'pulseira'},
+ {c:'Acessório',t:'Relógio dourado',p:250,d:'Um presente para lembrar de você a cada hora.',q:'relógio feminino dourado',f:'relogio'},
+ {c:'Acessório',t:'Bolsa clara com detalhes dourados',p:220,d:'Branca ou rosa, com fecho dourado.',q:'bolsa feminina branca detalhe dourado',f:'bolsa'},
+ {c:'Roupa',t:'Blusa tamanho P',p:80,d:'Tons claros, rosa ou branco nunca erram.',q:'blusa feminina tamanho P rosa claro',f:'blusa'},
+ {c:'Roupa',t:'Vestido tamanho P',p:160,d:'Florido e leve, sempre P.',q:'vestido floral feminino tamanho P',f:'vestido'},
+ {c:'Roupa',t:'Pijama tamanho P',p:120,d:'Rosinha, macio e cheio de charme.',q:'pijama feminino rosa tamanho P',f:'pijama'},
+ {c:'Roupa',t:'Tricô tamanho P',p:140,d:'Para as noites mais frescas.',q:'cardigan tricô feminino tamanho P',f:'cardiga'},
+ {c:'Calça',t:'Jeans 34 ou 36',p:170,d:'Wide leg ou reta, na numeração certa.',q:'calça jeans feminina 36 wide leg',f:'jeans'},
+ {c:'Calça',t:'Alfaiataria 34 ou 36',p:190,d:'Elegante para o trabalho e para sair.',q:'calça alfaiataria feminina bege 34',f:'alfaiataria'},
+ {c:'Perfume',t:'Body splash',p:50,d:'Leve e frutado, para o dia a dia.',q:'body splash frutado feminino',f:'splash'},
+ {c:'Perfume',t:'Perfume floral',p:220,d:'Notas de rosa, jasmim ou peônia.',q:'perfume feminino floral',f:'floral'},
+ {c:'Perfume',t:'Perfume adocicado',p:300,d:'Baunilha, caramelo ou frutas vermelhas.',q:'perfume feminino adocicado baunilha',f:'doce'},
+ {c:'Perfume',t:'Kit de miniaturas',p:150,d:'Vários cheirinhos doces para experimentar.',q:'kit miniatura perfume feminino floral frutado',f:'kit'},
+ {c:'Mimo',t:'Hidratante perfumado',p:45,d:'Combina com o perfil de fragrância dela.',q:'hidratante corporal frutado',f:'hidratante'},
+ {c:'Mimo',t:'Porta-joias rosa',p:60,d:'Para guardar todos os dourados.',q:'porta joias rosa',f:'portajoias'}
 ];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat='todos';
 function renderItems(){const v=+$('#orc').value;$('#orcv').textContent='R$ '+v;
-  const list=items.filter(i=>i.p<=v&&(cat==='todos'||i.c===cat)).sort((a,b)=>a.p-b.p);
-  $('#grid').innerHTML=list.length?list.map(i=>`<article class="item"><div class="ph">${i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.t)}" loading="lazy">`:art(i.a,i.col)}<span class="tag">${i.c}</span></div><h3>${i.t}</h3><div class="pr tn">A partir de R$ ${i.p}</div><p>${i.d}</p><a href="${shop(i.q)}" target="_blank" rel="noopener">Ver opções ${arr}</a></article>`).join(''):'<div class="empty">Nada nessa faixa. Que tal aumentar um pouquinho o orçamento?</div>'}
+  const list=items.filter(i=>i.p<=v&&(cat==='todos'||i.c===cat));
+  $('#grid').innerHTML=list.length?list.map(i=>`<article class="item"><div class="ph"><img src="img/${i.f}.jpg" alt="${i.t}" loading="lazy" width="640" height="800"><span class="tag">${i.c}</span></div><h3>${i.t}</h3><div class="pr tn">A partir de R$ ${i.p}</div><p>${i.d}</p><a href="${shop(i.q)}" target="_blank" rel="noopener">Ver opções ${arr}</a></article>`).join(''):'<div class="empty">Nada nessa faixa. Que tal aumentar um pouquinho o orçamento?</div>'}
 $('#orc').addEventListener('input',renderItems);
 $('#cat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#cat button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderItems()});
 renderItems();
 
-/* roleta: centro em (110,120), ponteiro no topo */
-const seg=['Argolas douradas','Blusa P','Perfume floral','Calça 36','Colar dourado','Body splash','Vestido P','Pulseira dourada'];
-const fills=['#f7d3de','#ffffff','#f3e2b8','#fbe6ec','#f2b8c8','#fff6f8','#f6c9d6','#f7ecd0'];
-const n=seg.length,step=360/n,Rr=96,cxw=110,cyw=120;
-const pt=(deg,r)=>{const a=(deg-90)*Math.PI/180;return[cxw+r*Math.cos(a),cyw+r*Math.sin(a)]};
-$('#wheel').innerHTML=seg.map((s,i)=>{const [x0,y0]=pt(i*step,Rr),[x1,y1]=pt((i+1)*step,Rr),mid=i*step+step/2;
-  return `<path d="M${cxw} ${cyw}L${x0.toFixed(2)} ${y0.toFixed(2)}A${Rr} ${Rr} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${fills[i]}" stroke="#ecc3cf" stroke-width=".8"/><text transform="translate(${cxw} ${cyw}) rotate(${mid>180?mid+90:mid-90}) translate(${mid>180?-56:56} 0)" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="7.6" font-weight="500" fill="#7a2a48">${s}</text>`}).join('')+`<circle cx="${cxw}" cy="${cyw}" r="${Rr}" fill="none" stroke="url(#au)" stroke-width="4"/>`;
-$('#wheel').style.transformOrigin=`${cxw}px ${cyw}px`;
-let rot=0,spinning=false;
-const jokes=['O destino tem bom gosto.','Decidido. Agora é só comprar.','Excelente escolha, mesmo não tendo sido sua.','A roleta nunca escolheria prateado.'];
-$('#spin').addEventListener('click',()=>{if(spinning)return;spinning=true;$('#spin').disabled=true;$('#res').textContent='Girando…';
-  const k=Math.random()*n|0,center=k*step+step/2,jit=(Math.random()-.5)*step*.6;
-  const want=((360-center+jit)%360+360)%360,cur=((rot%360)+360)%360;
-  rot+=360*5+((want-cur)+360)%360;
-  $('#wheel').style.transform=`rotate(${rot}deg)`;
-  setTimeout(()=>{$('#res').textContent=seg[k]+'. '+jokes[Math.random()*jokes.length|0];spinning=false;$('#spin').disabled=false;confetti()},reduce?60:4300)});
-if(reduce)$('#wheel').style.transition='none';
-
-/* quiz */
-const Q=[
- ['Qual tamanho de roupa você compra para a Dani?',['PP','P','M','Tamanho único e torço'],1,'P, sempre.'],
- ['E a numeração da calça?',['32 ou 34','34 ou 36','38 ou 40','Eu meço no olho'],1,'34 ou 36, anotado.'],
- ['Qual perfume ela não escolheria?',['Floral de peônia','Frutado de frutas vermelhas','Amadeirado bem seco','Adocicado de baunilha'],2,'Amadeirado seco não é com ela.'],
- ['Que cor de acessório faz os olhos dela brilharem?',['Prateado','Dourado','Preto fosco','Colorido'],1,'Dourado, sempre dourado.'],
- ['Quais são as cores deste site, e da vibe dela?',['Rosa e branco','Verde e laranja','Preto e neon','Bege e marrom'],0,'Rosa e branco, com um toque de dourado.']
-];
-let qi=0,score=0;
-function drawQ(){const box=$('#qz');
-  if(qi>=Q.length){const msg=score===5?'Gabaritou. Você praticamente faz parte da família.':score>=3?'Mandou bem. Uma olhadinha na cola e fica perfeito.':'Hora de reler a cola antes de ir às compras.';
-    box.innerHTML=`<div class="qn">Resultado</div><h3><span class="tn">${score} de ${Q.length}</span></h3><p>${msg}</p><button type="button" id="again" class="ghost">Jogar de novo</button>`;
-    $('#again').onclick=()=>{qi=0;score=0;drawQ()};if(score===5)confetti();return}
-  const [t,o]=Q[qi];
-  box.innerHTML=`<div class="prog">${Q.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><div class="qn tn">Pergunta ${qi+1} de ${Q.length}</div><h3>${t}</h3><div class="opts">${o.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
-  let lock=false;
-  box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;
-    const ok=+b.dataset.i===Q[qi][2];if(ok)score++;
-    box.querySelectorAll('.opts button').forEach(x=>{if(+x.dataset.i===Q[qi][2])x.classList.add('ok')});if(!ok)b.classList.add('bad');
-    box.querySelector('.fb').textContent=(ok?'Isso. ':'Não foi dessa vez. ')+Q[qi][3];
-    setTimeout(()=>{qi++;drawQ()},1400)})}
-drawQ();
-
 /* desculpas */
 const ex=[
- ['Não sei o tamanho dela','Sabe, sim: P. E calça 34 ou 36. Está logo ali em cima, em letras enormes.'],
+ ['Não sei o tamanho dela','Sabe, sim: P. E calça 34 ou 36. Está logo ali em cima.'],
  ['Perfume é muito pessoal','Doce, frutado ou floral. Você acabou de ganhar um mapa do tesouro.'],
  ['Estou sem dinheiro','Tem ideia a partir de R$ 40. Um brinco dourado custa menos que um delivery.'],
  ['Vou deixar para depois','Depois é quando o tamanho P esgota. Garanta o seu agora.'],
- ['Não sou bom com presentes','Por isso este guia existe. Até a roleta escolhe por você.'],
+ ['Não sou bom com presentes','Por isso esta lista existe. Já está tudo escolhido.'],
  ['Ela já tem tudo','Ninguém tem dourado demais. É praticamente uma lei da física.']
 ];
 $('#exc').innerHTML=ex.map(([a,b])=>`<details><summary>“${a}”</summary><p>${b}</p></details>`).join('');
 
 /* convite */
-const msg='Gente, vamos participar do presente da Dani? Montaram um guia com tudo: roupa P, calça 34 ou 36, perfume doce, frutado ou floral, e acessórios dourados. Escolham o de vocês!';
+const msg='Gente, vamos participar do presente da Dani? Tem uma lista com tudo: roupa P, calça 34 ou 36, perfume doce, frutado ou floral, e acessórios dourados. Escolham o de vocês!';
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('#cpmsg').textContent='Convite copiado. É só colar no grupo.'}catch(_){$('#cpmsg').textContent=msg}});
 }
 </script>
