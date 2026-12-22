@@ -207,24 +207,24 @@ html:has(#quiz[open]){overflow:hidden}
 .opts{display:grid;gap:10px}
 .opts button{justify-content:flex-start;text-align:left;width:100%;min-height:60px;padding:14px 20px;border-radius:12px;background:#fff;color:var(--ink);border-color:var(--line);font:400 17px/1.4 var(--serif);gap:14px}
 .opts button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--field);display:grid;place-items:center;font:500 13px/1 var(--serif)}
-@media(hover:hover){.opts button:not([aria-disabled]):hover{background:#fff;color:var(--rose);border-color:var(--rose)}}
-.opts button[aria-disabled]{cursor:default;transform:none;color:var(--mute)}
-.opts button[aria-disabled]:hover{background:#fff;border-color:var(--line)}
-.opts button.ok,.opts button.ok:hover{background:var(--rose);border-color:var(--rose);color:#fff}
-.opts button.ok::before{content:"✓";border-color:#fff}
-.opts button.no,.opts button.no:hover{border-color:var(--rose)}
-.opts button.no::before{content:"✕";color:var(--rose)}
-.qfb{min-height:150px;padding-top:24px}
-.qfb b{display:block;font-weight:500;font-size:20px;color:var(--rose)}
-.qfb p{color:var(--mute);margin:2px 0 20px}
+@media(hover:hover){.opts button:hover{background:#fff;color:var(--rose);border-color:var(--rose)}}
+.opts button[aria-pressed=true],.opts button[aria-pressed=true]:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.opts button[aria-pressed=true]::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 5px var(--rose)}
+.qnav{padding-top:24px}
+.qnav button:disabled{background:var(--blush2);border-color:var(--blush2);color:var(--mute);cursor:not-allowed}
 .qend{text-align:center}
 .qend .snap{margin:0 auto 32px}
 .qend .vt{font-size:26px}
 .qend p{margin-inline:auto;color:var(--mute)}
 .qend .cta{justify-content:center;margin:28px 0 48px}
-.miss{text-align:left;list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-.miss li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--mute)}
-.miss b{display:block;font-weight:500;color:var(--ink)}
+.rev{text-align:left;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.rev li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.rev li>b{display:block;font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);margin:2px 0 10px}
+.rev p{margin:0 0 6px}
+.rev .st{font-size:15px;font-weight:500;color:var(--mute)}
+.rev .good .st,.rev .right{color:var(--rose)}
+.rev .right{font-weight:500}
+.rev .why{margin:10px 0 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -494,23 +494,19 @@ const TIER=[
  [.3,'Conhece de vista','Já dá para puxar assunto, mas falta uma boa conversa.'],
  [0,'Prazer, esta é a Dani','Agora que você viu as respostas, tente de novo.']
 ];
-const dlg=$('#quiz'),qb=$('#qbody');let qi=0,hits=0,missed=[],started=false;
+const dlg=$('#quiz'),qb=$('#qbody');let qi=0,picks=[],started=false;
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const bar=n=>$('#qbar').style.width=n/QZ.length*100+'%';
 function ask(){const [tema,q,o]=QZ[qi];bar(qi);
-  qb.innerHTML=`<div class="qmeta"><span>${tema}</span><span class="tn">${qi+1} de ${QZ.length}</span></div><h2 class="qask" tabindex="-1">${q}</h2><div class="opts">${mix(o.map((t,i)=>[t,i])).map(([t,i])=>`<button type="button" data-i="${i}">${t}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div>`;
+  qb.innerHTML=`<div class="qmeta"><span>${tema}</span><span class="tn">${qi+1} de ${QZ.length}</span></div><h2 class="qask" tabindex="-1">${q}</h2><div class="opts">${mix(o.map((t,i)=>[t,i])).map(([t,i])=>`<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div><div class="qnav"><button type="button" id="qnext" disabled>${qi+1<QZ.length?'Próxima pergunta':'Ver resultado'}</button></div>`;
   dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true})}
-function answer(b){const [,q,o,why]=QZ[qi],ok=b.dataset.i==='0';
-  if(ok)hits++;else missed.push([q,o[0]]);bar(qi+1);
-  qb.querySelectorAll('.opts button').forEach(x=>{x.setAttribute('aria-disabled','true');if(x.dataset.i==='0')x.classList.add('ok')});
-  if(!ok)b.classList.add('no');
-  const fb=qb.querySelector('.qfb');
-  fb.innerHTML=`<b>${ok?'Acertou':'Não foi dessa vez'}</b><p>${ok?'':`A certa era “${o[0]}”. `}${why}</p><button type="button" id="qnext">${qi+1<QZ.length?'Próxima pergunta':'Ver resultado'}</button>`;
-  $('#qnext').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
-function finish(){const [,t,d]=TIER.find(x=>hits/QZ.length>=x[0]);
-  qb.innerHTML=`<div class="qend"><figure class="snap"><img src="img/dani.jpg" alt="Dani hoje, sorrindo" width="584" height="584"></figure><div class="score tn">${hits}<small> de ${QZ.length}</small></div><h2 class="vt qask" tabindex="-1" style="margin:14px 0 8px">${t}</h2><p>${d}</p><div class="cta"><button type="button" id="qagain">Jogar de novo</button><a class="btn ghost" href="#lista" id="qlist">Ver a lista de presentes</a></div>${missed.length?`<h3>O que você errou</h3><ul class="miss">${missed.map(([q,a])=>`<li><b>${q}</b>${a}</li>`).join('')}</ul>`:''}</div>`;
+function choose(b){picks[qi]=+b.dataset.i;bar(qi+1);
+  qb.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const n=$('#qnext');n.disabled=false;n.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+function finish(){const hits=picks.filter(x=>x===0).length;const [,t,d]=TIER.find(x=>hits/QZ.length>=x[0]);
+  qb.innerHTML=`<div class="qend"><figure class="snap"><img src="img/dani.jpg" alt="Dani hoje, sorrindo" width="584" height="584"></figure><div class="score tn">${hits}<small> de ${QZ.length}</small></div><h2 class="vt qask" tabindex="-1" style="margin:14px 0 8px">${t}</h2><p>${d}</p><div class="cta"><button type="button" id="qagain">Jogar de novo</button><a class="btn ghost" href="#lista" id="qlist">Ver a lista de presentes</a></div><h3>Suas respostas</h3><ol class="rev">${QZ.map(([,q,o,why],i)=>{const ok=picks[i]===0;return `<li class="${ok?'good':'bad'}"><span class="st tn">${i+1}. ${ok?'✓ Certa':'✕ Errada'}</span><b>${q}</b>${ok?'':`<p>Você marcou: ${o[picks[i]]}</p>`}<p class="right">Resposta certa: ${o[0]}</p><p class="why">${why}</p></li>`}).join('')}</ol></div>`;
   dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true});if(hits/QZ.length>=.8)confetti()}
-function startQuiz(){qi=0;hits=0;missed=[];started=true;ask()}
+function startQuiz(){qi=0;picks=[];started=true;ask()}
 $('#qopen').addEventListener('click',()=>{dlg.showModal();dlg.append(cv);if(!started)startQuiz()});
 $('#qclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>document.body.append(cv));
@@ -518,7 +514,7 @@ qb.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)retur
   if(b.id==='qnext'){qi++;qi<QZ.length?ask():finish()}
   else if(b.id==='qagain')startQuiz();
   else if(b.id==='qlist')dlg.close();
-  else if(b.dataset.i&&!b.hasAttribute('aria-disabled'))answer(b)});
+  else if(b.dataset.i)choose(b)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
