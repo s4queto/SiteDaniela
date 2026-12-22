@@ -190,11 +190,67 @@ button,.btn,.links a,.chips button,.spec ul,.item p,.item a,.spec p,.qlab,.spec 
 summary{font:500 18px/1.35 var(--serif)}
 .empty{font:400 20px var(--serif)}
 .ph .tag{font-size:13px}.item .pr{font-size:15px}.facts span{font-size:14px}
+/* quiz */
+.qopen{flex:none;min-height:44px;padding:0 20px}
+@media(max-width:520px){nav .in{gap:12px}.qopen{padding:0 15px}.logo{font-size:30px}.links a{padding:12px 6px;font-size:15px}}
+html:has(#quiz[open]){overflow:hidden}
+#quiz{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--blush);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#quiz::backdrop{background:var(--blush)}
+.qtop{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,16px);min-height:70px}
+.qtop button{min-height:44px;padding:0 20px}
+.qbar{position:sticky;top:70px;z-index:1;height:3px;background:var(--blush2)}
+.qbar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.qbody{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) 16px 64px}
+.qmeta{display:flex;justify-content:space-between;gap:16px;color:var(--mute);font-size:16px;margin-bottom:14px}
+.qmeta span:first-child{color:var(--rose);font-weight:500}
+#quiz h2.qask{font:400 clamp(27px,3.6vw,38px)/1.2 var(--title);margin:0 0 28px;outline:0}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:left;width:100%;min-height:60px;padding:14px 20px;border-radius:12px;background:#fff;color:var(--ink);border-color:var(--line);font:400 17px/1.4 var(--serif);gap:14px}
+.opts button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--field);display:grid;place-items:center;font:500 13px/1 var(--serif)}
+@media(hover:hover){.opts button:hover{background:#fff;color:var(--rose);border-color:var(--rose)}}
+.opts button[aria-pressed=true],.opts button[aria-pressed=true]:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.opts button[aria-pressed=true]::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 5px var(--rose)}
+.qnav{padding-top:24px}
+.qnav button:disabled{background:var(--blush2);border-color:var(--blush2);color:var(--mute);cursor:not-allowed}
+.qend{text-align:center}
+.qend .snap{margin:0 auto 32px}
+.qend .vt{font-size:26px}
+.qend p{margin-inline:auto;color:var(--mute)}
+.qend .cta{justify-content:center;margin:28px 0 48px}
+.qname{display:grid;gap:10px;max-width:460px;margin:0 auto;text-align:left}
+.qname label{font-weight:500}
+.qname input{width:100%;min-height:56px;padding:0 18px;border:1px solid var(--field);border-radius:12px;background:#fff;color:var(--ink);font:400 18px/1 var(--serif)}
+.qname button{margin-top:6px}
+.qname .small{margin:8px 0 0}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;max-width:560px;margin:24px auto 0;padding:0;list-style:none}
+.pod li{display:flex;flex-direction:column;align-items:center}
+.pod .p1{grid-area:1/2}.pod .p2{grid-area:1/1}.pod .p3{grid-area:1/3}
+.pod b{font-weight:500;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.pod .pts{font-size:15px;color:var(--mute);line-height:1.35;margin:2px 0 10px}
+.pod .step{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;font:400 44px/1 var(--title);background:var(--blush2);color:var(--rose)}
+.pod .p1 .step{height:150px;background:var(--rose);color:#fff;font-size:60px;box-shadow:inset 0 4px 0 #e3c98f}
+.pod .p2 .step{height:104px}.pod .p3 .step{height:72px}
+.rest{list-style:none;padding:0;margin:0 auto;max-width:560px;border-top:1px solid var(--field)}
+.rest li{display:flex;justify-content:space-between;gap:16px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
+.rest li span:first-child{overflow-wrap:anywhere}
+.rest .me,.pod .me b{color:var(--rose);font-weight:500}
+.podnote{margin:16px auto 40px}
+.qclear{background:none;border:0;color:var(--mute);font-weight:400;text-decoration:underline;text-underline-offset:3px;margin:-24px 0 40px}
+@media(hover:hover){.qclear:hover{background:none;color:var(--rose)}}
+.rev{text-align:left;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.rev li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.rev li>b{display:block;font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);margin:2px 0 10px}
+.rev p{margin:0 0 6px}
+.rev .st{font-size:15px;font-weight:500;color:var(--mute)}
+.rev .good .st,.rev .right{color:var(--rose)}
+.rev .right{font-weight:500}
+.rev .why{margin:10px 0 0;font-size:16px}
 </style>
 </head>
 <body>
 
 <nav><div class="in">
+  <button type="button" class="qopen" id="qopen" aria-haspopup="dialog">Quiz</button>
   <a class="logo" href="#topo">Dani</a>
   <div class="links"><a href="#medidas">Medidas</a><a href="#detector">Detector</a><a href="#lista">Lista</a></div>
 </div></nav>
@@ -315,6 +371,12 @@ summary{font:500 18px/1.35 var(--serif)}
 
 <footer><span class="logo">Dani</span></footer>
 
+<dialog id="quiz" aria-label="Quiz da Dani">
+  <div class="qtop"><span class="logo">Quiz da Dani</span><button type="button" class="ghost" id="qclose">Fechar</button></div>
+  <div class="qbar"><i id="qbar"></i></div>
+  <div class="qbody" id="qbody"></div>
+</dialog>
+
 <canvas id="confetti"></canvas>
 
 <script>
@@ -421,6 +483,93 @@ $('#exc').innerHTML=ex.map(([a,b])=>`<details><summary>“${a}”</summary><p>${
 /* convite */
 const msg='Gente, vamos participar do presente da Dani? Tem uma lista com tudo: roupa P, calça 34 ou 36, perfume doce, frutado ou floral, e acessórios dourados. Escolham o de vocês!';
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('#cpmsg').textContent='Convite copiado. É só colar no grupo.'}catch(_){$('#cpmsg').textContent=msg}});
+
+/* quiz: [tema, pergunta, [certa, erradas...], explicação]. A primeira opção é sempre a certa; a ordem é sorteada na tela */
+const QZ=[
+ ['Fé','O que a Dani mais busca quando estuda a Bíblia?',['Entender o contexto histórico e teológico do texto','Memorizar os versículos mais importantes de cada livro','Ler a Bíblia inteira pelo menos uma vez por ano','Encontrar uma palavra de ânimo para cada dia'],'Ela quer conhecer as Escrituras a fundo, com uma fé que vá além do superficial.'],
+ ['Fé','Onde a fé dela mais aparece?',['Nas escolhas, nas perguntas e no jeito de ver o futuro','Nos momentos difíceis, quando ela precisa de direção','Nos domingos e nas atividades da igreja','Nas tradições que ela aprendeu desde pequena'],'A relação com Jesus influencia as escolhas, os pensamentos e as perguntas dela.'],
+ ['Mente curiosa','Qual dupla de matérias desperta o interesse dela?',['Matemática e Física','Matemática e Química','História e Filosofia','Física e Biologia'],'Ela gosta de Matemática, e a Física entra quando tem raciocínio lógico e situações práticas.'],
+ ['Mente curiosa','Qual explicação funciona melhor com ela?',['Passo a passo, com exemplo fácil e o raciocínio por trás','Direta ao ponto, com a resposta primeiro e a fórmula depois','Completa, com toda a teoria antes do primeiro exemplo','Na prática, tentando sozinha e conferindo o gabarito'],'Clara, organizada e mostrando o raciocínio. Só a resposta não basta.'],
+ ['Mente curiosa','Quais cursos ela já considerou fazer?',['Gestão Pública e Direito','Direito e Psicologia','Gestão Pública e Serviço Social','Teologia e Direito'],'Os dois conversam com liderança, serviço público e vontade de ajudar pessoas.'],
+ ['Música','Além de cantar e ouvir, o que ela gosta de fazer com uma música?',['Pesquisar tom, BPM e arranjo','Escrever uma letra nova para a melodia','Descobrir a história de quem compôs','Comparar todas as gravações ao vivo'],'Ela gosta de entender como a música é construída.'],
+ ['Música','Quando ela adapta uma música, para onde costuma levar?',['Para o acústico, com violão e voz','Para o intimista, com piano e voz','Para o coral, com várias vozes abertas','Para o som cheio, com a banda completa'],'Violão e voz é a combinação que ela mais procura nas versões acústicas.'],
+ ['Música','Ao montar um repertório de louvor, no que ela mais pensa?',['Em como uma música se conecta à outra e constrói um momento','Em escolher as músicas que todo mundo já sabe cantar','Em equilibrar a quantidade de lentas e animadas','Em guardar a música mais forte para o final'],'A atmosfera importa muito: a sequência inteira constrói o momento de adoração.'],
+ ['Criatividade','Qual visual é mais a cara dela?',['Rosa claro e branco, com laços e corações discretos','Rosa vibrante e dourado, com bastante brilho','Lilás e branco, com flores em aquarela','Branco e bege, sem nenhum enfeite'],'Delicado, feminino e organizado, sem excesso de informação.'],
+ ['Criatividade','E quando o projeto pede seriedade, o que ela faz?',['Aposta no minimalismo','Troca o rosa por tons escuros','Usa um estilo clássico e rebuscado','Mantém os enfeites e muda só o texto'],'Quando a proposta é séria, ela simplifica.'],
+ ['Liderança','Qual grupo ela lidera na igreja?',['Um Grupo de Crescimento com adolescentes','Uma equipe de louvor com jovens','Uma turma de escola bíblica com crianças','Um grupo de estudo bíblico com mulheres'],'Ela lidera um GC e pensa em cada encontro para ser especial para as meninas.'],
+ ['Liderança','Para ela, liderar é principalmente o quê?',['Incentivar as pessoas e ajudá-las a crescer','Dar o exemplo e esperar que os outros sigam','Organizar tudo para que nada saia do lugar','Assumir as decisões difíceis pelo grupo'],'Não é sobre ocupar uma posição. É criar oportunidades para outras pessoas crescerem.'],
+ ['Liderança','Ela precisa avisar as adolescentes, os pais e a liderança. Como faz?',['Muda a abordagem para cada público','Manda o mesmo texto, para ninguém se confundir','Fala com os pais e deixa que eles repassem','Mantém o texto e muda só o canal de envio'],'Ela sabe que cada público pede um jeito diferente de falar.'],
+ ['Impacto social','O que mais atrai a Dani na Gestão Pública?',['Participar de decisões e contribuir para a sociedade','Ter a estabilidade de uma carreira concursada','Fiscalizar como o dinheiro público é usado','Chegar a um cargo de destaque e abrir caminhos'],'Não é só o cargo: é a chance de participar e fazer diferença.'],
+ ['Escolhas','Em qual vestibular ela já foi aprovada?',['Direito, na PUC Paraná','Direito, na UFPR','Gestão Pública, na UFPR','Gestão Pública, na PUC Paraná'],'Foi Direito na PUC Paraná. A UFPR também despertou o interesse dela.'],
+ ['Escolhas','Qual item da vida adulta já está nos planos dela?',['Tirar a CNH','Morar sozinha','Fazer um intercâmbio','Abrir um negócio próprio'],'A habilitação faz parte dessa fase de mais autonomia.'],
+ ['Jeito de falar','Qual mensagem tem mais o jeito dela?',['Jovem, mas madura; emocional, mas sem exagero','Divertida, mas breve; animada e cheia de gírias','Formal, mas gentil; séria, mas com um toque de humor','Poética, mas intensa; profunda e cheia de metáforas'],'Natural, criativa e cuidadosa, na medida certa.'],
+ ['Combinações','Qual combinação de interesses chama atenção nela?',['Matemática e teologia','Física e filosofia','Direito e literatura','Música e psicologia'],'Parecem mundos distantes, mas os dois se encontram na vida dela.'],
+ ['O conjunto','Quais são as três grandes direções dos interesses dela?',['Conhecer a Deus, buscar conhecimento e influenciar pessoas','Conhecer a Deus, formar uma família e servir na igreja','Buscar conhecimento, liderar projetos e ter estabilidade','Viver a fé, criar coisas bonitas e conhecer o mundo'],'E uma linha liga as três: o desejo de construir uma vida com significado.'],
+ ['O conjunto','Qual frase resume a Dani?',['Fé profunda, mente curiosa e criatividade prática','Fé prática, mente criativa e curiosidade profunda','Fé profunda, coração sensível e liderança firme','Fé curiosa, mente prática e criatividade profunda'],'É essa mistura. E a história dela ainda está sendo escrita.']
+];
+const TIER=[
+ [1,'Você conhece a Dani de verdade','Acertou tudo. Pode escolher o presente de olhos fechados.'],
+ [.8,'Quase da família','Passaram só uns detalhes. Ela ficaria orgulhosa.'],
+ [.55,'Você presta atenção','O principal você sabe. O resto se resolve com um café com ela.'],
+ [.3,'Conhece de vista','Já dá para puxar assunto, mas falta uma boa conversa.'],
+ [0,'Prazer, esta é a Dani','Agora que você viu as respostas, tente de novo.']
+];
+const dlg=$('#quiz'),qb=$('#qbody');let qi=0,picks=[],started=false,player='',t0=0;
+/* pódio geral, TEMPORÁRIO: fica no textdb.dev, sem senha (quem tiver o endereço consegue editar).
+   Formato {e: rodada, a: [{n: nome, h: acertos, s: segundos}]}. Para trocar de banco, mude só pull() e push().
+   Vale a primeira tentativa de cada nome, e o menor tempo desempata. Para zerar: abra o site com #zerar no fim do endereço. */
+const DB='https://textdb.dev/api/data/c01811c3-f483-49c5-b650-95ac189afc18',PK='dani-quiz-geral',MK='dani-quiz-meus',mem={};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return mem[k]??d}};
+const put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const clean=a=>{const seen=new Set;return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()&&Number.isInteger(x.h)&&x.h>=0&&x.h<=QZ.length&&Number.isInteger(x.s)&&x.s>0).map(({n,h,s})=>({n:n.trim().slice(0,24),h,s})).filter(x=>!seen.has(key(x.n))&&seen.add(key(x.n)))};
+const pull=async()=>{const r=await fetch(DB,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);const t=await r.text();if(!t)return {e:0,a:[]};const d=JSON.parse(t);return {e:+d.e||0,a:clean(d.a)}};
+const push=async d=>{const r=await fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status)};
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+const load=()=>clean([...get(PK,[]),...get(MK,[])]);
+let net='',busy=null;
+/* lê, junta o resultado deste aparelho e confere se ficou gravado: se outra pessoa gravou por cima, tenta de novo */
+const sync=()=>busy??=(async()=>{try{for(let k=0;k<6;k++){const d=await pull();
+    const mine=get(MK,[]).filter(x=>x.e==null||x.e===d.e).map(x=>({...x,e:d.e}));put(MK,mine);
+    const all=clean([...d.a,...mine]);put(PK,all);net='ok';drawPod();
+    if(all.length===d.a.length)return;
+    await push({e:d.e,a:all});await wait(400+Math.random()*1200)}}
+  catch(_){net='off';drawPod()}finally{busy=null}})();
+const drawPod=()=>{const e=$('#qpod');if(e)e.innerHTML=podium()};
+setInterval(()=>{if(dlg.open&&$('#qpod')&&!document.hidden)sync()},8000);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=t=>t.toLocaleLowerCase('pt-BR');
+const dur=x=>x<60?x+'s':(x/60|0)+'min '+x%60+'s';
+function podium(){const a=load().sort((x,y)=>y.h-x.h||x.s-y.s);if(!a.length)return '';
+  const me=a.findIndex(x=>key(x.n)===key(player)),c=i=>i===me?' me':'';
+  return `<h3>Pódio</h3>${me>=0?`<p>${esc(player)}, você está em ${me+1}º lugar.</p>`:''}<ol class="pod">${a.slice(0,3).map((x,i)=>`<li class="p${i+1}${c(i)}"><b>${esc(x.n)}</b><span class="pts tn">${x.h} de ${QZ.length}<br>${dur(x.s)}</span><span class="step tn">${i+1}º</span></li>`).join('')}</ol>${a.length>3?`<ol class="rest">${a.slice(3).map((x,i)=>`<li class="tn${c(i+3)}"><span>${i+4}º ${esc(x.n)}</span><span>${x.h} de ${QZ.length}, ${dur(x.s)}</span></li>`).join('')}</ol>`:''}<p class="small podnote">${net==='off'?'Sem conexão com o pódio geral. Mostrando o que está salvo neste aparelho e tentando de novo.':net==='ok'?'O pódio se atualiza sozinho quando mais alguém termina.':'Atualizando o pódio...'}</p>${location.hash==='#zerar'?'<button type="button" class="qclear" id="qclear">Zerar pódio para todo mundo</button>':''}`}
+function intro(){started=true;bar(0);
+  qb.innerHTML=`<div class="qend"><h2 class="qask" style="margin-bottom:10px">Você conhece mesmo a Dani?</h2><p>São ${QZ.length} perguntas. As respostas certas só aparecem no final, junto com o pódio.</p><form class="qname" id="qform"><label for="qnome">Seu nome</label><input id="qnome" maxlength="24" autocomplete="off" required><button type="submit">Começar</button><p class="small" id="qnota" aria-live="polite">Seu nome e sua nota aparecem no pódio para quem jogar. Vale a primeira tentativa de cada nome.</p></form></div>`;
+  dlg.scrollTop=0;$('#qnome').focus({preventScroll:true});sync()}
+let dup='';
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bar=n=>$('#qbar').style.width=n/QZ.length*100+'%';
+function ask(){const [tema,q,o]=QZ[qi];bar(qi);
+  qb.innerHTML=`<div class="qmeta"><span>${tema}</span><span class="tn">${qi+1} de ${QZ.length}</span></div><h2 class="qask" tabindex="-1">${q}</h2><div class="opts">${mix(o.map((t,i)=>[t,i])).map(([t,i])=>`<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div><div class="qnav"><button type="button" id="qnext" disabled>${qi+1<QZ.length?'Próxima pergunta':'Ver resultado'}</button></div>`;
+  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true})}
+function choose(b){picks[qi]=+b.dataset.i;bar(qi+1);
+  qb.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const n=$('#qnext');n.disabled=false;n.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+function finish(){const hits=picks.filter(x=>x===0).length;
+  if(!load().some(x=>key(x.n)===key(player)))put(MK,[...get(MK,[]),{n:player,h:hits,s:Math.max(1,Math.round((Date.now()-t0)/1000))}]);
+  const [,t,d]=TIER.find(x=>hits/QZ.length>=x[0]);
+  qb.innerHTML=`<div class="qend"><figure class="snap"><img src="img/dani.jpg" alt="Dani hoje, sorrindo" width="584" height="584"></figure><div class="score tn">${hits}<small> de ${QZ.length}</small></div><h2 class="vt qask" tabindex="-1" style="margin:14px 0 8px">${t}</h2><p>${d}</p><div class="cta"><button type="button" id="qagain">Próximo jogador</button><a class="btn ghost" href="#lista" id="qlist">Ver a lista de presentes</a></div><div id="qpod">${podium()}</div><h3>Suas respostas</h3><ol class="rev">${QZ.map(([,q,o,why],i)=>{const ok=picks[i]===0;return `<li class="${ok?'good':'bad'}"><span class="st tn">${i+1}. ${ok?'✓ Certa':'✕ Errada'}</span><b>${q}</b>${ok?'':`<p>Você marcou: ${o[picks[i]]}</p>`}<p class="right">Resposta certa: ${o[0]}</p><p class="why">${why}</p></li>`}).join('')}</ol></div>`;
+  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true});sync();if(hits/QZ.length>=.8)confetti()}
+function startQuiz(){qi=0;picks=[];t0=Date.now();ask()}
+qb.addEventListener('submit',e=>{e.preventDefault();const n=$('#qnome').value.trim().replace(/\s+/g,' ');if(!n){$('#qnome').value='';$('#qform').reportValidity();return}if(dup!==key(n)&&load().some(x=>key(x.n)===key(n))){dup=key(n);$('#qnota').textContent='Já tem alguém com esse nome no pódio. Coloque o sobrenome, ou toque em Começar de novo para jogar sem contar no pódio.';return}player=n;startQuiz()});
+$('#qopen').addEventListener('click',()=>{dlg.showModal();dlg.append(cv);if(!started)intro()});
+$('#qclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>document.body.append(cv));
+qb.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.id==='qnext'){qi++;qi<QZ.length?ask():finish()}
+  else if(b.id==='qagain')intro();
+  else if(b.id==='qclear'){if(confirm('Apagar o pódio de todo mundo?'))push({e:Date.now(),a:[]}).then(sync,()=>{net='off';drawPod()})}
+  else if(b.id==='qlist')dlg.close();
+  else if(b.dataset.i)choose(b)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
