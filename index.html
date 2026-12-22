@@ -234,7 +234,8 @@ html:has(#quiz[open]){overflow:hidden}
 .rest li{display:flex;justify-content:space-between;gap:16px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
 .rest li span:first-child{overflow-wrap:anywhere}
 .rest .me,.pod .me b{color:var(--rose);font-weight:500}
-.qclear{background:none;border:0;color:var(--mute);font-weight:400;text-decoration:underline;text-underline-offset:3px;margin:8px 0 40px}
+.podnote{margin:16px auto 40px}
+.qclear{background:none;border:0;color:var(--mute);font-weight:400;text-decoration:underline;text-underline-offset:3px;margin:-24px 0 40px}
 @media(hover:hover){.qclear:hover{background:none;color:var(--rose)}}
 .rev{text-align:left;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
 .rev li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--mute)}
@@ -514,19 +515,37 @@ const TIER=[
  [0,'Prazer, esta é a Dani','Agora que você viu as respostas, tente de novo.']
 ];
 const dlg=$('#quiz'),qb=$('#qbody');let qi=0,picks=[],started=false,player='',t0=0;
-/* pódio: fica salvo neste aparelho; vale a primeira tentativa de cada nome, e o menor tempo desempata */
-const PK='dani-quiz-podio';let mem=[];
-const load=()=>{try{const a=JSON.parse(localStorage.getItem(PK));return Array.isArray(a)?a:[]}catch(_){return mem}};
-const save=a=>{mem=a;try{localStorage.setItem(PK,JSON.stringify(a))}catch(_){}};
+/* pódio geral, TEMPORÁRIO: fica no textdb.dev, sem senha (quem tiver o endereço consegue editar).
+   Formato {e: rodada, a: [{n: nome, h: acertos, s: segundos}]}. Para trocar de banco, mude só pull() e push().
+   Vale a primeira tentativa de cada nome, e o menor tempo desempata. Para zerar: abra o site com #zerar no fim do endereço. */
+const DB='https://textdb.dev/api/data/c01811c3-f483-49c5-b650-95ac189afc18',PK='dani-quiz-geral',MK='dani-quiz-meus',mem={};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return mem[k]??d}};
+const put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const clean=a=>{const seen=new Set;return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()&&Number.isInteger(x.h)&&x.h>=0&&x.h<=QZ.length&&Number.isInteger(x.s)&&x.s>0).map(({n,h,s})=>({n:n.trim().slice(0,24),h,s})).filter(x=>!seen.has(key(x.n))&&seen.add(key(x.n)))};
+const pull=async()=>{const r=await fetch(DB,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);const t=await r.text();if(!t)return {e:0,a:[]};const d=JSON.parse(t);return {e:+d.e||0,a:clean(d.a)}};
+const push=async d=>{const r=await fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status)};
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+const load=()=>clean([...get(PK,[]),...get(MK,[])]);
+let net='',busy=null;
+/* lê, junta o resultado deste aparelho e confere se ficou gravado: se outra pessoa gravou por cima, tenta de novo */
+const sync=()=>busy??=(async()=>{try{for(let k=0;k<6;k++){const d=await pull();
+    const mine=get(MK,[]).filter(x=>x.e==null||x.e===d.e).map(x=>({...x,e:d.e}));put(MK,mine);
+    const all=clean([...d.a,...mine]);put(PK,all);net='ok';drawPod();
+    if(all.length===d.a.length)return;
+    await push({e:d.e,a:all});await wait(400+Math.random()*1200)}}
+  catch(_){net='off';drawPod()}finally{busy=null}})();
+const drawPod=()=>{const e=$('#qpod');if(e)e.innerHTML=podium()};
+setInterval(()=>{if(dlg.open&&$('#qpod')&&!document.hidden)sync()},8000);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const key=t=>t.toLocaleLowerCase('pt-BR');
 const dur=x=>x<60?x+'s':(x/60|0)+'min '+x%60+'s';
 function podium(){const a=load().sort((x,y)=>y.h-x.h||x.s-y.s);if(!a.length)return '';
   const me=a.findIndex(x=>key(x.n)===key(player)),c=i=>i===me?' me':'';
-  return `<h3>Pódio</h3>${me>=0?`<p>${esc(player)}, você está em ${me+1}º lugar.</p>`:''}<ol class="pod">${a.slice(0,3).map((x,i)=>`<li class="p${i+1}${c(i)}"><b>${esc(x.n)}</b><span class="pts tn">${x.h} de ${QZ.length}<br>${dur(x.s)}</span><span class="step tn">${i+1}º</span></li>`).join('')}</ol>${a.length>3?`<ol class="rest">${a.slice(3).map((x,i)=>`<li class="tn${c(i+3)}"><span>${i+4}º ${esc(x.n)}</span><span>${x.h} de ${QZ.length}, ${dur(x.s)}</span></li>`).join('')}</ol>`:''}<button type="button" class="qclear" id="qclear">Zerar pódio</button>`}
+  return `<h3>Pódio</h3>${me>=0?`<p>${esc(player)}, você está em ${me+1}º lugar.</p>`:''}<ol class="pod">${a.slice(0,3).map((x,i)=>`<li class="p${i+1}${c(i)}"><b>${esc(x.n)}</b><span class="pts tn">${x.h} de ${QZ.length}<br>${dur(x.s)}</span><span class="step tn">${i+1}º</span></li>`).join('')}</ol>${a.length>3?`<ol class="rest">${a.slice(3).map((x,i)=>`<li class="tn${c(i+3)}"><span>${i+4}º ${esc(x.n)}</span><span>${x.h} de ${QZ.length}, ${dur(x.s)}</span></li>`).join('')}</ol>`:''}<p class="small podnote">${net==='off'?'Sem conexão com o pódio geral. Mostrando o que está salvo neste aparelho e tentando de novo.':net==='ok'?'O pódio se atualiza sozinho quando mais alguém termina.':'Atualizando o pódio...'}</p>${location.hash==='#zerar'?'<button type="button" class="qclear" id="qclear">Zerar pódio para todo mundo</button>':''}`}
 function intro(){started=true;bar(0);
-  qb.innerHTML=`<div class="qend"><h2 class="qask" style="margin-bottom:10px">Você conhece mesmo a Dani?</h2><p>São ${QZ.length} perguntas. As respostas certas só aparecem no final, junto com o pódio.</p><form class="qname" id="qform"><label for="qnome">Seu nome</label><input id="qnome" maxlength="24" autocomplete="off" required><button type="submit">Começar</button><p class="small">No pódio, vale a primeira tentativa de cada nome. Se já houver alguém com o seu, coloque o sobrenome.</p></form></div>`;
-  dlg.scrollTop=0;$('#qnome').focus({preventScroll:true})}
+  qb.innerHTML=`<div class="qend"><h2 class="qask" style="margin-bottom:10px">Você conhece mesmo a Dani?</h2><p>São ${QZ.length} perguntas. As respostas certas só aparecem no final, junto com o pódio.</p><form class="qname" id="qform"><label for="qnome">Seu nome</label><input id="qnome" maxlength="24" autocomplete="off" required><button type="submit">Começar</button><p class="small" id="qnota" aria-live="polite">Seu nome e sua nota aparecem no pódio para quem jogar. Vale a primeira tentativa de cada nome.</p></form></div>`;
+  dlg.scrollTop=0;$('#qnome').focus({preventScroll:true});sync()}
+let dup='';
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const bar=n=>$('#qbar').style.width=n/QZ.length*100+'%';
 function ask(){const [tema,q,o]=QZ[qi];bar(qi);
@@ -535,20 +554,20 @@ function ask(){const [tema,q,o]=QZ[qi];bar(qi);
 function choose(b){picks[qi]=+b.dataset.i;bar(qi+1);
   qb.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const n=$('#qnext');n.disabled=false;n.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
-function finish(){const hits=picks.filter(x=>x===0).length,all=load();
-  if(!all.some(x=>key(x.n)===key(player)))save([...all,{n:player,h:hits,s:Math.max(1,Math.round((Date.now()-t0)/1000))}]);
+function finish(){const hits=picks.filter(x=>x===0).length;
+  if(!load().some(x=>key(x.n)===key(player)))put(MK,[...get(MK,[]),{n:player,h:hits,s:Math.max(1,Math.round((Date.now()-t0)/1000))}]);
   const [,t,d]=TIER.find(x=>hits/QZ.length>=x[0]);
   qb.innerHTML=`<div class="qend"><figure class="snap"><img src="img/dani.jpg" alt="Dani hoje, sorrindo" width="584" height="584"></figure><div class="score tn">${hits}<small> de ${QZ.length}</small></div><h2 class="vt qask" tabindex="-1" style="margin:14px 0 8px">${t}</h2><p>${d}</p><div class="cta"><button type="button" id="qagain">Próximo jogador</button><a class="btn ghost" href="#lista" id="qlist">Ver a lista de presentes</a></div><div id="qpod">${podium()}</div><h3>Suas respostas</h3><ol class="rev">${QZ.map(([,q,o,why],i)=>{const ok=picks[i]===0;return `<li class="${ok?'good':'bad'}"><span class="st tn">${i+1}. ${ok?'✓ Certa':'✕ Errada'}</span><b>${q}</b>${ok?'':`<p>Você marcou: ${o[picks[i]]}</p>`}<p class="right">Resposta certa: ${o[0]}</p><p class="why">${why}</p></li>`}).join('')}</ol></div>`;
-  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true});if(hits/QZ.length>=.8)confetti()}
+  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true});sync();if(hits/QZ.length>=.8)confetti()}
 function startQuiz(){qi=0;picks=[];t0=Date.now();ask()}
-qb.addEventListener('submit',e=>{e.preventDefault();const n=$('#qnome').value.trim().replace(/\s+/g,' ');if(!n){$('#qnome').value='';$('#qform').reportValidity();return}player=n;startQuiz()});
+qb.addEventListener('submit',e=>{e.preventDefault();const n=$('#qnome').value.trim().replace(/\s+/g,' ');if(!n){$('#qnome').value='';$('#qform').reportValidity();return}if(dup!==key(n)&&load().some(x=>key(x.n)===key(n))){dup=key(n);$('#qnota').textContent='Já tem alguém com esse nome no pódio. Coloque o sobrenome, ou toque em Começar de novo para jogar sem contar no pódio.';return}player=n;startQuiz()});
 $('#qopen').addEventListener('click',()=>{dlg.showModal();dlg.append(cv);if(!started)intro()});
 $('#qclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>document.body.append(cv));
 qb.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.id==='qnext'){qi++;qi<QZ.length?ask():finish()}
   else if(b.id==='qagain')intro();
-  else if(b.id==='qclear'){if(confirm('Apagar todos os resultados do pódio neste aparelho?')){save([]);$('#qpod').innerHTML=''}}
+  else if(b.id==='qclear'){if(confirm('Apagar o pódio de todo mundo?'))push({e:Date.now(),a:[]}).then(sync,()=>{net='off';drawPod()})}
   else if(b.id==='qlist')dlg.close();
   else if(b.dataset.i)choose(b)});
 }
