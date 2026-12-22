@@ -190,11 +190,47 @@ button,.btn,.links a,.chips button,.spec ul,.item p,.item a,.spec p,.qlab,.spec 
 summary{font:500 18px/1.35 var(--serif)}
 .empty{font:400 20px var(--serif)}
 .ph .tag{font-size:13px}.item .pr{font-size:15px}.facts span{font-size:14px}
+/* quiz */
+.qopen{flex:none;min-height:44px;padding:0 20px}
+@media(max-width:520px){nav .in{gap:12px}.qopen{padding:0 15px}.logo{font-size:30px}.links a{padding:12px 6px;font-size:15px}}
+html:has(#quiz[open]){overflow:hidden}
+#quiz{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--blush);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#quiz::backdrop{background:var(--blush)}
+.qtop{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,16px);min-height:70px}
+.qtop button{min-height:44px;padding:0 20px}
+.qbar{position:sticky;top:70px;z-index:1;height:3px;background:var(--blush2)}
+.qbar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.qbody{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) 16px 64px}
+.qmeta{display:flex;justify-content:space-between;gap:16px;color:var(--mute);font-size:16px;margin-bottom:14px}
+.qmeta span:first-child{color:var(--rose);font-weight:500}
+#quiz h2.qask{font:400 clamp(27px,3.6vw,38px)/1.2 var(--title);margin:0 0 28px;outline:0}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:left;width:100%;min-height:60px;padding:14px 20px;border-radius:12px;background:#fff;color:var(--ink);border-color:var(--line);font:400 17px/1.4 var(--serif);gap:14px}
+.opts button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--field);display:grid;place-items:center;font:500 13px/1 var(--serif)}
+@media(hover:hover){.opts button:not([aria-disabled]):hover{background:#fff;color:var(--rose);border-color:var(--rose)}}
+.opts button[aria-disabled]{cursor:default;transform:none;color:var(--mute)}
+.opts button[aria-disabled]:hover{background:#fff;border-color:var(--line)}
+.opts button.ok,.opts button.ok:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.opts button.ok::before{content:"✓";border-color:#fff}
+.opts button.no,.opts button.no:hover{border-color:var(--rose)}
+.opts button.no::before{content:"✕";color:var(--rose)}
+.qfb{min-height:150px;padding-top:24px}
+.qfb b{display:block;font-weight:500;font-size:20px;color:var(--rose)}
+.qfb p{color:var(--mute);margin:2px 0 20px}
+.qend{text-align:center}
+.qend .snap{margin:0 auto 32px}
+.qend .vt{font-size:26px}
+.qend p{margin-inline:auto;color:var(--mute)}
+.qend .cta{justify-content:center;margin:28px 0 48px}
+.miss{text-align:left;list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.miss li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.miss b{display:block;font-weight:500;color:var(--ink)}
 </style>
 </head>
 <body>
 
 <nav><div class="in">
+  <button type="button" class="qopen" id="qopen" aria-haspopup="dialog">Quiz</button>
   <a class="logo" href="#topo">Dani</a>
   <div class="links"><a href="#medidas">Medidas</a><a href="#detector">Detector</a><a href="#lista">Lista</a></div>
 </div></nav>
@@ -315,6 +351,12 @@ summary{font:500 18px/1.35 var(--serif)}
 
 <footer><span class="logo">Dani</span></footer>
 
+<dialog id="quiz" aria-label="Quiz da Dani">
+  <div class="qtop"><span class="logo">Quiz da Dani</span><button type="button" class="ghost" id="qclose">Fechar</button></div>
+  <div class="qbar"><i id="qbar"></i></div>
+  <div class="qbody" id="qbody"></div>
+</dialog>
+
 <canvas id="confetti"></canvas>
 
 <script>
@@ -421,6 +463,62 @@ $('#exc').innerHTML=ex.map(([a,b])=>`<details><summary>“${a}”</summary><p>${
 /* convite */
 const msg='Gente, vamos participar do presente da Dani? Tem uma lista com tudo: roupa P, calça 34 ou 36, perfume doce, frutado ou floral, e acessórios dourados. Escolham o de vocês!';
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('#cpmsg').textContent='Convite copiado. É só colar no grupo.'}catch(_){$('#cpmsg').textContent=msg}});
+
+/* quiz: [tema, pergunta, [certa, erradas...], explicação]. A primeira opção é sempre a certa; a ordem é sorteada na tela */
+const QZ=[
+ ['Fé','O que a Dani mais busca quando estuda a Bíblia?',['Entender o contexto histórico e teológico do texto','Memorizar os versículos mais importantes de cada livro','Ler a Bíblia inteira pelo menos uma vez por ano','Encontrar uma palavra de ânimo para cada dia'],'Ela quer conhecer as Escrituras a fundo, com uma fé que vá além do superficial.'],
+ ['Fé','Onde a fé dela mais aparece?',['Nas escolhas, nas perguntas e no jeito de ver o futuro','Nos momentos difíceis, quando ela precisa de direção','Nos domingos e nas atividades da igreja','Nas tradições que ela aprendeu desde pequena'],'A relação com Jesus influencia as escolhas, os pensamentos e as perguntas dela.'],
+ ['Mente curiosa','Qual dupla de matérias desperta o interesse dela?',['Matemática e Física','Matemática e Química','História e Filosofia','Física e Biologia'],'Ela gosta de Matemática, e a Física entra quando tem raciocínio lógico e situações práticas.'],
+ ['Mente curiosa','Qual explicação funciona melhor com ela?',['Passo a passo, com exemplo fácil e o raciocínio por trás','Direta ao ponto, com a resposta primeiro e a fórmula depois','Completa, com toda a teoria antes do primeiro exemplo','Na prática, tentando sozinha e conferindo o gabarito'],'Clara, organizada e mostrando o raciocínio. Só a resposta não basta.'],
+ ['Mente curiosa','Quais cursos ela já considerou fazer?',['Gestão Pública e Direito','Direito e Psicologia','Gestão Pública e Serviço Social','Teologia e Direito'],'Os dois conversam com liderança, serviço público e vontade de ajudar pessoas.'],
+ ['Música','Além de cantar e ouvir, o que ela gosta de fazer com uma música?',['Pesquisar tom, BPM e arranjo','Escrever uma letra nova para a melodia','Descobrir a história de quem compôs','Comparar todas as gravações ao vivo'],'Ela gosta de entender como a música é construída.'],
+ ['Música','Quando ela adapta uma música, para onde costuma levar?',['Para o acústico, com violão e voz','Para o intimista, com piano e voz','Para o coral, com várias vozes abertas','Para o som cheio, com a banda completa'],'Violão e voz é a combinação que ela mais procura nas versões acústicas.'],
+ ['Música','Ao montar um repertório de louvor, no que ela mais pensa?',['Em como uma música se conecta à outra e constrói um momento','Em escolher as músicas que todo mundo já sabe cantar','Em equilibrar a quantidade de lentas e animadas','Em guardar a música mais forte para o final'],'A atmosfera importa muito: a sequência inteira constrói o momento de adoração.'],
+ ['Criatividade','Qual visual é mais a cara dela?',['Rosa claro e branco, com laços e corações discretos','Rosa vibrante e dourado, com bastante brilho','Lilás e branco, com flores em aquarela','Branco e bege, sem nenhum enfeite'],'Delicado, feminino e organizado, sem excesso de informação.'],
+ ['Criatividade','E quando o projeto pede seriedade, o que ela faz?',['Aposta no minimalismo','Troca o rosa por tons escuros','Usa um estilo clássico e rebuscado','Mantém os enfeites e muda só o texto'],'Quando a proposta é séria, ela simplifica.'],
+ ['Liderança','Qual grupo ela lidera na igreja?',['Um Grupo de Crescimento com adolescentes','Uma equipe de louvor com jovens','Uma turma de escola bíblica com crianças','Um grupo de estudo bíblico com mulheres'],'Ela lidera um GC e pensa em cada encontro para ser especial para as meninas.'],
+ ['Liderança','Para ela, liderar é principalmente o quê?',['Incentivar as pessoas e ajudá-las a crescer','Dar o exemplo e esperar que os outros sigam','Organizar tudo para que nada saia do lugar','Assumir as decisões difíceis pelo grupo'],'Não é sobre ocupar uma posição. É criar oportunidades para outras pessoas crescerem.'],
+ ['Liderança','Ela precisa avisar as adolescentes, os pais e a liderança. Como faz?',['Muda a abordagem para cada público','Manda o mesmo texto, para ninguém se confundir','Fala com os pais e deixa que eles repassem','Mantém o texto e muda só o canal de envio'],'Ela sabe que cada público pede um jeito diferente de falar.'],
+ ['Impacto social','O que mais atrai a Dani na Gestão Pública?',['Participar de decisões e contribuir para a sociedade','Ter a estabilidade de uma carreira concursada','Fiscalizar como o dinheiro público é usado','Chegar a um cargo de destaque e abrir caminhos'],'Não é só o cargo: é a chance de participar e fazer diferença.'],
+ ['Escolhas','Em qual vestibular ela já foi aprovada?',['Direito, na PUC Paraná','Direito, na UFPR','Gestão Pública, na UFPR','Gestão Pública, na PUC Paraná'],'Foi Direito na PUC Paraná. A UFPR também despertou o interesse dela.'],
+ ['Escolhas','Qual item da vida adulta já está nos planos dela?',['Tirar a CNH','Morar sozinha','Fazer um intercâmbio','Abrir um negócio próprio'],'A habilitação faz parte dessa fase de mais autonomia.'],
+ ['Jeito de falar','Qual mensagem tem mais o jeito dela?',['Jovem, mas madura; emocional, mas sem exagero','Divertida, mas breve; animada e cheia de gírias','Formal, mas gentil; séria, mas com um toque de humor','Poética, mas intensa; profunda e cheia de metáforas'],'Natural, criativa e cuidadosa, na medida certa.'],
+ ['Combinações','Qual combinação de interesses chama atenção nela?',['Matemática e teologia','Física e filosofia','Direito e literatura','Música e psicologia'],'Parecem mundos distantes, mas os dois se encontram na vida dela.'],
+ ['O conjunto','Quais são as três grandes direções dos interesses dela?',['Conhecer a Deus, buscar conhecimento e influenciar pessoas','Conhecer a Deus, formar uma família e servir na igreja','Buscar conhecimento, liderar projetos e ter estabilidade','Viver a fé, criar coisas bonitas e conhecer o mundo'],'E uma linha liga as três: o desejo de construir uma vida com significado.'],
+ ['O conjunto','Qual frase resume a Dani?',['Fé profunda, mente curiosa e criatividade prática','Fé prática, mente criativa e curiosidade profunda','Fé profunda, coração sensível e liderança firme','Fé curiosa, mente prática e criatividade profunda'],'É essa mistura. E a história dela ainda está sendo escrita.']
+];
+const TIER=[
+ [1,'Você conhece a Dani de verdade','Acertou tudo. Pode escolher o presente de olhos fechados.'],
+ [.8,'Quase da família','Passaram só uns detalhes. Ela ficaria orgulhosa.'],
+ [.55,'Você presta atenção','O principal você sabe. O resto se resolve com um café com ela.'],
+ [.3,'Conhece de vista','Já dá para puxar assunto, mas falta uma boa conversa.'],
+ [0,'Prazer, esta é a Dani','Agora que você viu as respostas, tente de novo.']
+];
+const dlg=$('#quiz'),qb=$('#qbody');let qi=0,hits=0,missed=[],started=false;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bar=n=>$('#qbar').style.width=n/QZ.length*100+'%';
+function ask(){const [tema,q,o]=QZ[qi];bar(qi);
+  qb.innerHTML=`<div class="qmeta"><span>${tema}</span><span class="tn">${qi+1} de ${QZ.length}</span></div><h2 class="qask" tabindex="-1">${q}</h2><div class="opts">${mix(o.map((t,i)=>[t,i])).map(([t,i])=>`<button type="button" data-i="${i}">${t}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div>`;
+  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true})}
+function answer(b){const [,q,o,why]=QZ[qi],ok=b.dataset.i==='0';
+  if(ok)hits++;else missed.push([q,o[0]]);bar(qi+1);
+  qb.querySelectorAll('.opts button').forEach(x=>{x.setAttribute('aria-disabled','true');if(x.dataset.i==='0')x.classList.add('ok')});
+  if(!ok)b.classList.add('no');
+  const fb=qb.querySelector('.qfb');
+  fb.innerHTML=`<b>${ok?'Acertou':'Não foi dessa vez'}</b><p>${ok?'':`A certa era “${o[0]}”. `}${why}</p><button type="button" id="qnext">${qi+1<QZ.length?'Próxima pergunta':'Ver resultado'}</button>`;
+  $('#qnext').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+function finish(){const [,t,d]=TIER.find(x=>hits/QZ.length>=x[0]);
+  qb.innerHTML=`<div class="qend"><figure class="snap"><img src="img/dani.jpg" alt="Dani hoje, sorrindo" width="584" height="584"></figure><div class="score tn">${hits}<small> de ${QZ.length}</small></div><h2 class="vt qask" tabindex="-1" style="margin:14px 0 8px">${t}</h2><p>${d}</p><div class="cta"><button type="button" id="qagain">Jogar de novo</button><a class="btn ghost" href="#lista" id="qlist">Ver a lista de presentes</a></div>${missed.length?`<h3>O que você errou</h3><ul class="miss">${missed.map(([q,a])=>`<li><b>${q}</b>${a}</li>`).join('')}</ul>`:''}</div>`;
+  dlg.scrollTop=0;qb.querySelector('.qask').focus({preventScroll:true});if(hits/QZ.length>=.8)confetti()}
+function startQuiz(){qi=0;hits=0;missed=[];started=true;ask()}
+$('#qopen').addEventListener('click',()=>{dlg.showModal();dlg.append(cv);if(!started)startQuiz()});
+$('#qclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>document.body.append(cv));
+qb.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.id==='qnext'){qi++;qi<QZ.length?ask():finish()}
+  else if(b.id==='qagain')startQuiz();
+  else if(b.id==='qlist')dlg.close();
+  else if(b.dataset.i&&!b.hasAttribute('aria-disabled'))answer(b)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
